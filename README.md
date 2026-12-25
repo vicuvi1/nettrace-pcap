@@ -5,13 +5,13 @@
 [Project page](https://vicuvi1.github.io/nettrace-pcap/) | [Five examples](docs/EXAMPLES.md) | [How it was tested](docs/METHOD.md) | [Limits](docs/LIMITS.md)
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/calls-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="docs/img/calls-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/calls-dark.png">
-  <img src="docs/img/calls-light.png" width="900" alt="Report page. Headline: DESKTOP-5OMVI3L is infected. Below it, a chart of who the computer called over two hours. The top row, 93.152.209.36, is marked pink and has evenly spaced lines from start to end. Four other servers are marked yellow and were called only at the beginning. The last row shows 50 other servers.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/verdict-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="docs/img/verdict-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdict-dark.png">
+  <img src="docs/img/verdict-light.png" width="1000" alt="Report page. A pink header says DESKTOP-5OMVI3L is infected, with the user account, the addresses and a list called Do this now. Below it is a timeline: four downloads marked yellow between 18:20:43 and 18:21:58, then the first call to 93.152.209.36, marked pink, at 18:22:07. The recording stops two hours later with that connection still active.">
 </picture>
 
-<sub>**The computer's phone bill.** Look at the pink row: one call every minute for two hours. Nobody browses like that. The yellow rows are where the infection may have started.</sub>
+<sub>**The first screen of a report.** Look at the clock times: four large downloads, then the first call to the malware's own server, nine seconds after the last one started.</sub>
 
 > **The malware traffic is real, but nobody was harmed.** The recordings come from the test networks of [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net), not from victims. This project was built with AI assistance.
 
@@ -23,6 +23,15 @@ The rules were frozen. Then the tool ran once on the newest recordings, and each
 - **It found 37 of 45 published answers,** such as control servers and file hashes.
 - **It called 0 of 118 computers infected** in a recording of normal traffic, and gave 3 warnings. That recording was also used to tune the rules.
 - **Its weak spot: it leans on Suricata,** a free tool that knows many attacks. Without it, nettrace found only 4 of the 6 computers and 21 of the 45 answers.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/scores-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="docs/img/scores-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/scores-dark.png">
+  <img src="docs/img/scores-light.png" width="1000" alt="Seven new cases with one square per published answer, with and without Suricata. With Suricata, 37 of 45 squares are filled. Without it, 21 of 45, and two cases are completely empty.">
+</picture>
+
+<sub>**One square per published answer.** Compare the two lines in each row. Two cases are empty without Suricata, which is the honest weak spot.</sub>
 
 <details>
 <summary>Check these numbers yourself</summary>
@@ -84,10 +93,10 @@ HIGH (11 points)  10.11.10.147 -> 93[.]152[.]209[.]36  port 443
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/bill-mobile-dark.png">
   <source media="(max-width: 600px)" srcset="docs/img/bill-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/bill-dark.png">
-  <img src="docs/img/bill-light.png" width="900" alt="The itemised bill for 93.152.209.36, 11 points. Reasons: the program calls itself NetSupport Manager, a remote-control tool, 3 points. It called every 60 seconds, 125 times, 3 points. Plain web traffic on port 443, 2 points. Suricata alerts, 2 points. A bare address instead of a name, 1 point. Each reason has an innocent explanation and a next check.">
+  <img src="docs/img/bill-light.png" width="1000" alt="The itemised bill, zoomed in on the three minutes when the infection started. The row for 93.152.209.36 is open and lists five reasons worth 11 points: a remote-control program, a call every 60 seconds, web traffic on an unusual port, Suricata alerts and a bare address. Each has an innocent explanation, a next check and a link to the log line. Four other servers are marked yellow. The last row holds 50 servers that were not reported.">
 </picture>
 
-<sub>**One finding, itemised.** Notice "Could be innocent" under every reason. NetSupport is a legal tool, so the report says to ask IT first.</sub>
+<sub>**The evidence, itemised.** Notice "Could be innocent" under every reason. NetSupport is a legal tool, so the report says to ask IT first. "Show the log line" opens the original record.</sub>
 
 **What to do next.** Take the computer off the network but leave it on. Block the pink server. Check the yellow ones first: `python.org` is on the list because the computer downloaded Python from it 15 seconds before the first call.
 
@@ -98,17 +107,17 @@ HIGH (11 points)  10.11.10.147 -> 93[.]152[.]209[.]36  port 443
 For a demo or an interview. Run `python3 -m nettrace report cases/2026-11-10`, open the page and follow along.
 
 1. **The question (15 seconds).** "We have two hours of network traffic. Is a computer infected, and which one?"
-2. **The picture (25 seconds).** Point at the pink row. "This computer called the same address every 60 seconds, 125 times. That is a program, not a person."
-3. **The bill (30 seconds).** Scroll to the points. "No single reason proves it. Together they do. Next to each one is an innocent explanation and what I would check."
-4. **The start (15 seconds).** Point at the yellow rows. "Just before, it downloaded large files from sites that are not on my list of well-known ones. That is where I would look next."
-5. **The marks (15 seconds).** Scroll to the table. "The tool's conclusion was saved before the published answers were opened. Then it was marked."
+2. **The story (25 seconds).** Point at the clock times. "Four large downloads in a little over a minute. Nine seconds after the last one starts, the first call to this address."
+3. **The chart (20 seconds).** Point at the pink row. "It called every 60 seconds, 125 times. That is a program, not a person." Then press **Zoom in on the start**.
+4. **The evidence (25 seconds).** Stay on the open row. "No single reason proves it. Together they do. Each one has an innocent explanation, a next check and the original log line."
+5. **The marks (15 seconds).** Scroll to "Was the tool right?". "The tool's conclusion was saved before the published answers were opened. Then it was marked."
 6. **The honest part (20 seconds).** "In another case it missed a control server, because the rules ignored unknown traffic on web ports. The miss was published first, then fixed. I built this with an AI assistant, and I can explain how each part works."
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/demo-mobile-dark.gif">
   <source media="(max-width: 600px)" srcset="docs/img/demo-mobile-light.gif">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-dark.gif">
-  <img src="docs/img/demo-light.gif" width="900" alt="Recording: the analyse command runs in a terminal and names the infected computer, then the report opens in a browser and scrolls from the calls to the itemised bill and the marks.">
+  <img src="docs/img/demo-light.gif" width="1000" alt="Recording: the analyse command names the infected computer in a terminal. Then the report opens, scrolls to the timeline and the itemised bill, zooms in on the minutes when the infection started, and opens the evidence for the worst server.">
 </picture>
 
 <sub>**From command to answer.** A recording of the real tool, with pauses for reading.</sub>
@@ -167,7 +176,7 @@ The download is checked against a stored SHA-256 hash. The alerts will differ, b
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/how-it-works-mobile-dark.png">
   <source media="(max-width: 600px)" srcset="docs/img/how-it-works-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.png">
-  <img src="docs/img/how-it-works-light.png" width="900" alt="Diagram with three boxes. 1, Record to text: Zeek and Suricata read the recording in containers without network access. 2, Add up the reasons: each outside server gets points for odd behaviour. 3, Conclude and mark: write the report, then compare it with answers published by someone else.">
+  <img src="docs/img/how-it-works-light.png" width="1000" alt="Diagram with three boxes. 1, Turn traffic into text: Zeek and Suricata read the recording in containers without network access. 2, Add up the reasons: 3 + 3 + 2 + 2 + 1 = 11 points. 3, Conclude, then mark: 6 of 7 published answers found, 1 only as a lead.">
 </picture>
 
 <sub>**The dangerous part stays in a box.** Only text logs leave it, and those are what this repository stores.</sub>
@@ -187,13 +196,13 @@ The download is checked against a stored SHA-256 hash. The alerts will differ, b
 ## More to look at
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/marks-mobile-dark.png">
-  <source media="(max-width: 600px)" srcset="docs/img/marks-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/marks-dark.png">
-  <img src="docs/img/marks-light.png" width="900" alt="Table from the report of the case Natureforce. Infected computer, hardware address, computer name, user account, download server and program file hash were found. The control server 195.63.128.106 was missed, with the note: found since, after a fix.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/puzzle-mobile-dark.png">
+  <source media="(max-width: 600px)" srcset="docs/img/puzzle-mobile-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/puzzle-dark.png">
+  <img src="docs/img/puzzle-light.png" width="1000" alt="The project page. The headline asks: One of these six is malware. Which one? Six rows show two hours of traffic. Someone picked row 2, a Microsoft service that calls every half hour. The page explains why that was a good guess and marks row 4, 93.152.209.36, which called every 60 seconds.">
 </picture>
 
-<sub>**Marked like an exam.** This is the case with the missed control server. The first result stays on the page, even though the rule was fixed later.</sub>
+<sub>**Can you spot it?** The [project page](https://vicuvi1.github.io/nettrace-pcap/) starts with this puzzle, drawn from real traffic. Here someone made a good but wrong guess.</sub>
 
 ## Limitations
 

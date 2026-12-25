@@ -1,6 +1,9 @@
 """Small invented logs, one behaviour each. The real recordings are tested in test_cases.py."""
+import base64
 import gzip
+import hashlib
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +11,7 @@ from pathlib import Path
 from nettrace.conclude import conclude, score, shown
 from nettrace.detect import analyse, known, steady
 from nettrace.logs import Logs
-from nettrace.report import report
+from nettrace.report import indicators, report
 
 PC, WEB = "10.0.0.5", "93.184.216.34"
 
@@ -156,8 +159,24 @@ class Report(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             n.save(Path(d))
             page = report(Path(d))
-        self.assertNotIn("<script", page.lower())
+        self.assertNotIn(evil, page)
+        self.assertEqual(page.count("<script>"), 1)
         self.assertIn("&lt;script&gt;", page)
+
+    def test_the_page_only_allows_its_own_script(self):
+        n = Net()
+        n.web(mime="application/x-dosexec")
+        with tempfile.TemporaryDirectory() as d:
+            n.save(Path(d))
+            page = report(Path(d))
+        script = re.search(r"<script>(.*)</script>", page, re.S)[1]
+        self.assertIn("script-src 'sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() + "'", page)
+
+    def test_a_file_name_cannot_become_a_spreadsheet_formula(self):
+        n = Net()
+        n.web(mime="application/x-dosexec", host="=cmd.example")
+        r, _ = n.run()
+        self.assertIn("server%2C%27%3Dcmd.example", indicators(r))
 
 
 class Scoring(unittest.TestCase):

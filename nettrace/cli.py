@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -14,6 +16,15 @@ from .fetch import fetch
 from .logs import Logs
 from .report import report
 from .site import build
+
+
+def coloured(text: str) -> str:
+    """In a terminal, use the same colours as the report: pink for strong evidence, yellow for weaker."""
+    text = re.sub(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]", "?", text)  # names come from attackers and could carry terminal commands
+    if not sys.stdout.isatty() or os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb":
+        return text
+    text = re.sub(r"^(INFECTED  .*|HIGH(?= \())", "\033[1;30;48;5;211m\\1\033[0m", text, flags=re.M)
+    return re.sub(r"^MEDIUM(?= \()", "\033[1;30;48;5;221mMEDIUM\033[0m", text, flags=re.M)
 
 
 def write(path: Path, data: dict) -> None:
@@ -51,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
             folder = args.case / "logs" if (args.case / "logs").is_dir() else args.case
             logs = Logs(folder, ids=not args.no_alerts)
             c = conclude(analyse(logs), logs.meta)
-            print(as_text(c, args.brief))
+            print(coloured(as_text(c, args.brief)))
             if args.save:
                 write(args.case / "conclusion.json", c)
         elif args.cmd == "extract":

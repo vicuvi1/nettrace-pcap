@@ -120,6 +120,7 @@ class Result:
     spread: list[dict]           # signs of moving to other inside computers
     start: float
     end: float
+    others: list[Finding] = field(default_factory=list)  # the servers behind `quiet`
 
     def infected(self) -> list[str]:
         return sorted({f.client for f in self.findings if f.confidence == "high"})
@@ -312,7 +313,8 @@ def analyse(logs: Logs) -> Result:
     findings = sorted((f for f in found.values() if f.score >= MEDIUM), key=lambda f: min(r.ts for r in f.reasons.values()))
     start = min((c["ts"] for c in logs["conn"]), default=0)
     end = max((c["ts"] + (c.get("duration") or 0) for c in logs["conn"]), default=0)
-    return Result(hosts, findings, len(found) - len(findings), leads(found, findings), spread(logs, hosts), start, end)
+    return Result(hosts, findings, len(found) - len(findings), leads(found, findings), spread(logs, hosts), start, end,
+                  [f for f in found.values() if f.score < MEDIUM])
 
 
 def came_before(found: dict) -> None:
