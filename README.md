@@ -24,7 +24,10 @@ The rules were frozen. Then the tool ran once on the newest recordings, and each
 - **It called 0 of 118 computers infected** in a recording of normal traffic, and gave 3 warnings. That recording was also used to tune the rules.
 - **Its weak spot: it leans on Suricata,** a free tool that knows many attacks. Without it, nettrace found only 4 of the 6 computers and 21 of the 45 answers.
 
-You can check these numbers yourself. With Suricata, then without:
+<details>
+<summary>Check these numbers yourself</summary>
+
+With Suricata, then without:
 
 ```console
 $ python3 -m nettrace score --first --brief cases/2026-*
@@ -49,6 +52,7 @@ $ python3 -m nettrace score --first-no-alerts --brief cases/2026-*
 infected computer named in 4 of 6 cases, 0 wrongly called infected
 total: 21 of 45 found, 6 only as a lead, 18 missed
 ```
+</details>
 
 ## One case, start to finish
 
@@ -87,7 +91,7 @@ HIGH (11 points)  10.11.10.147 -> 93[.]152[.]209[.]36  port 443
 
 **What to do next.** Take the computer off the network but leave it on. Block the pink server. Check the yellow ones first: `python.org` is on the list because the computer downloaded Python from it 15 seconds before the first call.
 
-**Was it right?** Yes. The published answers name the same computer, user and server, and the same first second: 18:22:07 UTC.
+**Was it right?** Yes. The published answers name the same computer, user and server, and the same first second: 18:22:07 UTC. The frozen rules gave the same verdict. One yellow name was unreadable then, and was fixed later.
 
 ## Two-minute walkthrough
 
@@ -97,8 +101,8 @@ For a demo or an interview. Run `python3 -m nettrace report cases/2026-11-10`, o
 2. **The picture (25 seconds).** Point at the pink row. "This computer called the same address every 60 seconds, 125 times. That is a program, not a person."
 3. **The bill (30 seconds).** Scroll to the points. "No single reason proves it. Together they do. Next to each one is an innocent explanation and what I would check."
 4. **The start (15 seconds).** Point at the yellow rows. "Just before, it downloaded large files from sites that are not on my list of well-known ones. That is where I would look next."
-5. **The marks (15 seconds).** Scroll to the table. "I saved my conclusion before opening the published answers, then marked it."
-6. **The honest part (20 seconds).** "In another case it missed a control server, because I had told it to ignore unknown traffic on web ports. I published the miss first, then fixed it."
+5. **The marks (15 seconds).** Scroll to the table. "The tool's conclusion was saved before the published answers were opened. Then it was marked."
+6. **The honest part (20 seconds).** "In another case it missed a control server, because the rules ignored unknown traffic on web ports. The miss was published first, then fixed. I built this with an AI assistant, and I can explain how each part works."
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/demo-mobile-dark.gif">

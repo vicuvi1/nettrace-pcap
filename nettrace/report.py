@@ -175,6 +175,7 @@ def report(case: Path) -> str:
                '<li>Anything before or after the recording, or on another network.</li><li>An attacker who uses a well-known service such as Microsoft, Google or GitHub.</li></ul>')
     m = logs.meta
     src = f'Real malware traffic, recorded and published by <a href="{e(info["page"])}">malware-traffic-analysis.net</a>. ' if info.get("page") else ""
-    out.append(f'<footer><p>{src}The recording is not stored in this project, because it can contain live malware.</p>'
-               f'<p class="hash">Recording SHA-256 {e(m["sha256"])}</p><p>Repeat this page: <code>python3 -m nettrace report cases/{e(case.name)}</code>. Built with AI assistance.</p></footer>')
+    stored = "The recording is not stored in this project, because it can contain live malware." if src else "Keep this page private: it shows who used this network and what they visited."
+    out.append(f'<footer><p>{src}{stored}</p>'
+               f'<p class="hash">Recording SHA-256 {e(m["sha256"])}</p><p>Repeat this page: <code>python3 -m nettrace report {"cases/" if src else "path/to/"}{e(case.name)}</code>. Built with AI assistance.</p></footer>')
     return shell(f"{case.name} {title}", "".join(out))
