@@ -1,0 +1,29 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2024/11/26/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.11.26.183",
+   "mac": "d0:57:7b:ce:fc:8b",
+   "name": "DESKTOP-B8TQK49",
+   "user": "oboomwald"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "control server",
+   "value": "194.180.191.64"
+  },
+  {
+   "what": "download site",
+   "value": "modandcrackedapk.com"
+  },
+  {
+   "what": "hacked website",
+   "value": "classicgrand.com"
+  }
+ ],
+ "corrections": [
+  "The list of indicators in the answer sheet says 194.180.191.164. The recording has no traffic to that address. The same sheet says 194.180.191.64 further down, and that is the address in the recording, so it is scored."
+ ]
+}

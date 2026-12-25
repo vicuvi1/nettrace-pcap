@@ -1,0 +1,41 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2024/08/15/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.8.15.133",
+   "mac": "00:1c:bf:03:54:82",
+   "name": "DESKTOP-H8ALZBV",
+   "user": "plucero"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "download site",
+   "value": "quote.checkfedexexp.com"
+  },
+  {
+   "what": "download site",
+   "value": "business.checkfedexexp.com"
+  },
+  {
+   "what": "control server",
+   "value": "72.5.43.29"
+  },
+  {
+   "what": "zip file hash",
+   "value": "798563fcf7600f7ef1a35996291a9dfb5f9902733404dd499e2e736ea1dc6fc5"
+  },
+  {
+   "what": "program file hash",
+   "value": "b7aec5f73d2a6bbd8cd920edb4760e2edadc98c3a45bf4fa994d47ca9cbd02f6"
+  },
+  {
+   "what": "script inside zip",
+   "value": "dab98819d1d7677a60f5d06be210d45b74ae5fd8cf0c24ec1b3766e25ce6dc2c"
+  }
+ ],
+ "corrections": [
+  "The answer sheet gives 172.67.170.169 for business.checkfedexexp.com. The recording has no traffic to that address, only to 172.67.170.159. The name is scored, not the address."
+ ]
+}

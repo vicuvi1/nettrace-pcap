@@ -1,0 +1,300 @@
+{
+ "recording": {
+  "sha256": "e59db1c07c6fdefafa0abdbca03248c341cdc36c09c34753204d3162802a3586",
+  "from": "2025-01-22 19:44:56",
+  "to": "2025-01-22 20:38:18"
+ },
+ "infected": [
+  {
+   "ip": "10.1.17.215",
+   "mac": "00:d0:b7:26:4a:74",
+   "name": "DESKTOP-L8C5GSJ",
+   "users": [
+    "shutchenson"
+   ],
+   "domain": "bluemoontuesday.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2025-01-22 19:45:56",
+   "sent_to_suspicious_servers": 414491,
+   "data_taken": "No large upload seen. 414 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.1.17.215",
+   "server": "5.252.153.241",
+   "addresses": [
+    "5.252.153.241"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "high",
+   "points": 21,
+   "first": "2025-01-22 19:45:56",
+   "last": "2025-01-22 20:38:18",
+   "connections": 3,
+   "sent": 29798,
+   "received": 6296219,
+   "files": [
+    {
+     "sha256": "904280f20d697d876ab90a1b74c0f22a83b859e8b0519cb411fda26f1642f53e",
+     "type": "application/x-dosexec",
+     "bytes": 4380968,
+     "path": "/api/file/get-file/TeamViewer"
+    },
+    {
+     "sha256": "9634ecaf469149379bba80a745f53d823948c41ce4e347860701cbdff6935192",
+     "type": "application/x-dosexec",
+     "bytes": 668968,
+     "path": "/api/file/get-file/Teamviewer_Resource_fr"
+    },
+    {
+     "sha256": "3448da03808f24568e6181011f8521c0713ea6160efd05bff20c43b091ff59f7",
+     "type": "application/x-dosexec",
+     "bytes": 12920,
+     "path": "/api/file/get-file/TV"
+    }
+   ],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE Fake Microsoft Teams CnC Payload Request (GET)",
+     "times": 3,
+     "log": "alerts",
+     "at": "2025-01-22 19:45:56",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    },
+    {
+     "rule": "program-by-address",
+     "points": 5,
+     "what": "downloaded a Windows program (4.4 MB): /api/file/get-file/TeamViewer",
+     "times": 3,
+     "log": "files",
+     "at": "2025-01-22 19:47:01",
+     "technique": "T1105",
+     "innocent": "Some devices and in-house tools download updates from a plain address.",
+     "next": "Look the file hash up on VirusTotal. Do not run the file."
+    },
+    {
+     "rule": "script-download",
+     "points": 4,
+     "what": "downloaded a script: /api/file/get-file/29842.ps1",
+     "times": 2,
+     "log": "http",
+     "at": "2025-01-22 19:45:58",
+     "technique": "T1059",
+     "innocent": "Administrators do download scripts, but normally from a named company server.",
+     "next": "Read the script text in the recording inside an isolated machine."
+    },
+    {
+     "rule": "steady-calls",
+     "points": 3,
+     "what": "called every 5 seconds or so (99% of the gaps), 588 times",
+     "times": 1,
+     "log": "http",
+     "at": "2025-01-22 19:45:58",
+     "technique": "T1071.001",
+     "innocent": "Chat, monitoring and update programs also call home on a timer.",
+     "next": "Find which program on the computer opens the connection."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 2,
+     "what": "web requests to a bare address instead of a name",
+     "times": 594,
+     "log": "http",
+     "at": "2025-01-22 19:45:56",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
+     "rule": "script-client",
+     "points": 1,
+     "what": "the program gave no name, so it was not a browser",
+     "times": 593,
+     "log": "http",
+     "at": "2025-01-22 19:45:58",
+     "technique": "T1059",
+     "innocent": "Administrators and developers use scripts and command-line tools.",
+     "next": "Ask the user if they ran a script at this time."
+    },
+    {
+     "rule": "alert-hunting",
+     "points": 1,
+     "what": "Suricata: ET ATTACK_RESPONSE PowerShell NoProfile Command Received In Powershell Stagers",
+     "times": 4,
+     "log": "alerts",
+     "at": "2025-01-22 19:46:25",
+     "technique": "T1071",
+     "innocent": "Hunting rules are broad on purpose and often match normal software.",
+     "next": "Use it only together with other evidence."
+    }
+   ]
+  },
+  {
+   "client": "10.1.17.215",
+   "server": "master16.teamviewer.com",
+   "addresses": [
+    "185.188.32.26"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2025-01-22 19:55:07",
+   "last": "2025-01-22 19:55:12",
+   "connections": 10,
+   "sent": 6050,
+   "received": 2950,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "remote-tool",
+     "points": 3,
+     "what": "the program calls itself 'Mozilla/4.0 (compatible; MSIE 6.0; DynGate)' (TeamViewer, a remote-control tool)",
+     "times": 21,
+     "log": "http",
+     "at": "2025-01-22 19:55:07",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    }
+   ]
+  },
+  {
+   "client": "10.1.17.215",
+   "server": "45.125.66.32",
+   "addresses": [
+    "45.125.66.32"
+   ],
+   "ports": [
+    2917
+   ],
+   "confidence": "high",
+   "points": 7,
+   "first": "2025-01-22 19:59:46",
+   "last": "2025-01-22 20:28:26",
+   "connections": 9,
+   "sent": 364975,
+   "received": 9300779,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "self-signed",
+     "points": 3,
+     "what": "the server's certificate was signed by itself",
+     "times": 9,
+     "log": "ssl",
+     "at": "2025-01-22 19:59:46",
+     "technique": "T1573.002",
+     "innocent": "Home routers and in-house systems use certificates they made themselves.",
+     "next": "Compare the certificate with the company's own list."
+    },
+    {
+     "rule": "wrong-port",
+     "points": 2,
+     "what": "encrypted traffic on port 2917",
+     "times": 9,
+     "log": "conn",
+     "at": "2025-01-22 19:59:46",
+     "technique": "T1571",
+     "innocent": "Some games, phones and VPNs use unusual ports.",
+     "next": "Check what service should use this port."
+    },
+    {
+     "rule": "nameless-tls",
+     "points": 2,
+     "what": "encrypted connection to a bare address, with no name looked up first",
+     "times": 9,
+     "log": "ssl",
+     "at": "2025-01-22 19:59:46",
+     "technique": "T1573",
+     "innocent": "A few VPN and phone apps connect without a name.",
+     "next": "Check who owns the address and what program connects."
+    }
+   ]
+  },
+  {
+   "client": "10.1.17.215",
+   "server": "45.125.66.252",
+   "addresses": [
+    "45.125.66.252"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2025-01-22 20:00:13",
+   "last": "2025-01-22 20:38:17",
+   "connections": 3,
+   "sent": 13668,
+   "received": 16929,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "self-signed",
+     "points": 3,
+     "what": "the server's certificate was signed by itself",
+     "times": 3,
+     "log": "ssl",
+     "at": "2025-01-22 20:00:14",
+     "technique": "T1573.002",
+     "innocent": "Home routers and in-house systems use certificates they made themselves.",
+     "next": "Compare the certificate with the company's own list."
+    },
+    {
+     "rule": "nameless-tls",
+     "points": 2,
+     "what": "encrypted connection to a bare address, with no name looked up first",
+     "times": 3,
+     "log": "ssl",
+     "at": "2025-01-22 20:00:14",
+     "technique": "T1573",
+     "innocent": "A few VPN and phone apps connect without a name.",
+     "next": "Check who owns the address and what program connects."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.1.17.215": [
+   {
+    "name": "authenticatoor.org",
+    "addresses": [
+     "82.221.136.26"
+    ],
+    "seconds_before": 21,
+    "down": 2231551
+   },
+   {
+    "name": "appointedtimeagriculture.com",
+    "addresses": [
+     "217.70.186.109"
+    ],
+    "seconds_before": 8,
+    "down": 4854
+   },
+   {
+    "name": "google-authenticator.burleson-appliance.net",
+    "addresses": [
+     "104.21.64.1"
+    ],
+    "seconds_before": 22,
+    "down": 4778
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 100
+}

@@ -1,0 +1,30 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2025/01/22/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.1.17.215",
+   "mac": "00:d0:b7:26:4a:74",
+   "name": "DESKTOP-L8C5GSJ",
+   "user": "shutchenson"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "download site",
+   "value": "authenticatoor.org"
+  },
+  {
+   "what": "control server",
+   "value": "5.252.153.241"
+  },
+  {
+   "what": "control server",
+   "value": "45.125.66.32"
+  },
+  {
+   "what": "control server",
+   "value": "45.125.66.252"
+  }
+ ]
+}

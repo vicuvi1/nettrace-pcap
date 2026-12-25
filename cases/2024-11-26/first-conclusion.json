@@ -1,0 +1,203 @@
+{
+ "recording": {
+  "sha256": "a38267943a7bf3b0e445d7e51cb0a68b3dee797d67081bc9a033f73d079c0f50",
+  "from": "2024-11-26 04:49:38",
+  "to": "2024-11-26 05:43:58"
+ },
+ "infected": [
+  {
+   "ip": "10.11.26.183",
+   "mac": "d0:57:7b:ce:fc:8b",
+   "name": "DESKTOP-B8TQK49",
+   "users": [
+    "oboomwald"
+   ],
+   "domain": "nemotodes.health",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "LDAP, NTLM",
+    "user": "Kerberos"
+   },
+   "first_sign": "2024-11-26 04:50:45",
+   "sent_to_suspicious_servers": 14226,
+   "data_taken": "No large upload seen. 14 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.11.26.183",
+   "server": "194.180.191.64",
+   "addresses": [
+    "194.180.191.64"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 12,
+   "first": "2024-11-26 04:50:45",
+   "last": "2024-11-26 05:43:29",
+   "connections": 2,
+   "sent": 14108,
+   "received": 1042,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "remote-tool",
+     "points": 3,
+     "what": "the program calls itself 'NetSupport Manager/1.3' (NetSupport Manager, a remote-control tool)",
+     "times": 58,
+     "log": "http",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "steady-calls",
+     "points": 3,
+     "what": "called every 60 seconds or so (98% of the gaps), 58 times",
+     "times": 1,
+     "log": "http",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1071.001",
+     "innocent": "Chat, monitoring and update programs also call home on a timer.",
+     "next": "Find which program on the computer opens the connection."
+    },
+    {
+     "rule": "wrong-port",
+     "points": 2,
+     "what": "plain web traffic on port 443",
+     "times": 2,
+     "log": "conn",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1571",
+     "innocent": "Some games, phones and VPNs use unusual ports.",
+     "next": "Check what service should use this port."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 2,
+     "what": "web requests to a bare address instead of a name",
+     "times": 58,
+     "log": "http",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
+     "rule": "alert-remote",
+     "points": 2,
+     "what": "Suricata: ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
+     "times": 62,
+     "log": "alerts",
+     "at": "2024-11-26 04:50:46",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    }
+   ]
+  },
+  {
+   "client": "10.11.26.183",
+   "server": "geo.netsupportsoftware.com",
+   "addresses": [
+    "104.26.1.231"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "medium",
+   "points": 4,
+   "first": "2024-11-26 04:50:45",
+   "last": "2024-11-26 04:52:35",
+   "connections": 1,
+   "sent": 118,
+   "received": 1121,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-remote",
+     "points": 2,
+     "what": "Suricata: ET REMOTE_ACCESS NetSupport GeoLocation Lookup Request",
+     "times": 1,
+     "log": "alerts",
+     "at": "2024-11-26 04:50:46",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "address-lookup",
+     "points": 1,
+     "what": "asked a public service for its own internet address or location",
+     "times": 1,
+     "log": "dns",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1016",
+     "innocent": "Some normal programs also ask for their public address.",
+     "next": "Check which program asked."
+    },
+    {
+     "rule": "script-client",
+     "points": 1,
+     "what": "the program gave no name, so it was not a browser",
+     "times": 1,
+     "log": "http",
+     "at": "2024-11-26 04:50:45",
+     "technique": "T1059",
+     "innocent": "Administrators and developers use scripts and command-line tools.",
+     "next": "Ask the user if they ran a script at this time."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.11.26.183": [
+   {
+    "name": "modandcrackedapk.com",
+    "addresses": [
+     "193.42.38.139"
+    ],
+    "seconds_before": 31,
+    "down": 10359205
+   },
+   {
+    "name": "classicgrand.com",
+    "addresses": [
+     "213.246.109.5"
+    ],
+    "seconds_before": 34,
+    "down": 3302697
+   },
+   {
+    "name": "js.createsend1.com",
+    "addresses": [
+     "18.160.156.61"
+    ],
+    "seconds_before": 29,
+    "down": 79494
+   },
+   {
+    "name": "confirmsubscription.com",
+    "addresses": [
+     "13.56.30.207",
+     "52.8.34.0"
+    ],
+    "seconds_before": 31,
+    "down": 21552
+   },
+   {
+    "name": "css.createsend1.com",
+    "addresses": [
+     "18.160.156.103"
+    ],
+    "seconds_before": 29,
+    "down": 10275
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 50
+}
