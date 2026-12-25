@@ -212,4 +212,4 @@ The download is checked against a stored SHA-256 hash. The alerts will differ, b
 - **Tools:** [Zeek](https://zeek.org) and [Suricata](https://suricata.io), run from their Docker images. Two small Suricata settings files are included under its GPLv2 licence.
 - **Rules:** [Emerging Threats Open](https://rules.emergingthreats.net). Only the names of rules that matched are stored.
 - **Font:** Archivo, under the [SIL Open Font License](nettrace/page/ARCHIVO-LICENSE.txt).
-- **This project:** no licence has been chosen yet.
+- **This project's own code:** [MIT licence](LICENSE). The font, the two Suricata files and the published answers keep their own terms.
