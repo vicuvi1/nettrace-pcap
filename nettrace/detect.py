@@ -49,7 +49,7 @@ RULES = {
 
 WEB_PORTS = {80, 443, 8080, 8443}
 TLS_PORTS = {443, 465, 587, 636, 853, 989, 990, 993, 995, 5061, 5222, 5223, 8443}
-VIDEO_PORTS = {843, 1935}  # Flash video. The normal office recording is full of it.
+VIDEO_PORTS = {843, 1935}  # Flash video. The normal traffic recording is full of it.
 ADDRESS_LOOKUP = {"api.ipify.org", "ipify.org", "ip-api.com", "ipinfo.io", "icanhazip.com", "checkip.dyndns.org", "checkip.amazonaws.com",
                   "ifconfig.me", "myexternalip.com", "api.myip.com", "ipecho.net", "ident.me", "geoplugin.net", "www.geoplugin.net",
                   "ipwho.is", "reallyfreegeoip.org", "api.ip.sb", "wtfismyip.com", "freegeoip.net", "ip.seeip.org", "geo.netsupportsoftware.com"}

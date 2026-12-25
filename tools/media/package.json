@@ -1,0 +1,7 @@
+{
+  "name": "nettrace-media",
+  "private": true,
+  "description": "Takes the pictures for the README. Not needed to use nettrace.",
+  "scripts": { "shoot": "node shoot.cjs" },
+  "dependencies": { "@fontsource/ibm-plex-mono": "5.2.7", "@xterm/xterm": "6.0.0", "playwright": "1.63.0" }
+}

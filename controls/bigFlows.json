@@ -1,0 +1,18 @@
+{
+ "about": "Real traffic from a busy private network.",
+ "url": "https://s3.amazonaws.com/tcpreplay-pcap-files/bigFlows.pcap",
+ "sha256": "2b630291cc848c79949e12a54edebe07d20f644747db28899ac4d568c42dc141",
+ "computers": 118,
+ "minutes": 5.0,
+ "without_alerts": {
+  "infected": 0,
+  "warnings": 3,
+  "servers": 3596
+ },
+ "with_alerts": {
+  "infected": 0,
+  "warnings": 3,
+  "servers": 3596
+ },
+ "rules_sha256": "4cc9e60938f3b24d97d4659c0dc5d7055990d5f0cc5f3ec1989aa1994e681308"
+}

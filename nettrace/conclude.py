@@ -1,12 +1,16 @@
 """Turn the findings into a written conclusion, and compare it with published answers."""
 from __future__ import annotations
 
+import re
+import textwrap
+
 from .detect import MEDIUM, RULES, Result, size
 from .logs import when
 
 STEPS = [
     "Take the computer off the network, but leave it switched on so its memory can be saved.",
-    "Block the servers listed above, then search the logs for other computers that contacted them.",
+    "Block the servers with strong evidence (HIGH). Check the weaker ones (MEDIUM) first, because some can be normal sites.",
+    "Search the logs for other computers that contacted the same servers.",
     "Reset the user's password from a different computer and end their open sessions.",
     "Keep a copy of the disk, then reinstall the computer. Do not try to clean it.",
 ]
@@ -65,7 +69,7 @@ def score(c: dict, answers: dict) -> dict:
     for i in answers["indicators"]:
         v = i["value"].lower()
         expected.add(v)
-        rows.append((i["what"], v, "found" if v in reported | hashes else "lead only" if v in leads else "missed"))
+        rows.append((i["what"], i["value"], "found" if v in reported | hashes else "lead only" if v in leads else "missed"))
     false_hosts = [v["ip"] for v in c["infected"] if v["ip"] not in {w["ip"] for w in answers["infected"]}]
     extra = [f["server"] for f in c["findings"] if not expected & {f["server"], *f["addresses"]}]
     return {"rows": [{"what": a, "answer": b, "result": x} for a, b, x in rows],
@@ -74,18 +78,22 @@ def score(c: dict, answers: dict) -> dict:
             "wrongly_called_infected": false_hosts, "reported_but_not_in_answers": extra}
 
 
-def as_text(c: dict) -> str:
+def as_text(c: dict, brief: bool = False) -> str:
     out = []
     if not c["infected"]:
         out += ["VERDICT  No computer reached the level for 'infected'.", ""]
     for v in c["infected"]:
         out += [f"INFECTED  {v['name'] or 'name unknown'}  ({v['ip']})",
                 f"  user        {', '.join(v['users']) or 'unknown'}", f"  hardware    {v['mac']}",
-                f"  first sign  {v['first_sign']} UTC", f"  data taken  {v['data_taken']}", ""]
+                f"  first sign  {v['first_sign']} UTC", *textwrap.wrap(v["data_taken"], 88, initial_indent="  data taken  ", subsequent_indent=" " * 14), ""]
     for f in c["findings"]:
         out.append(f"{f['confidence'].upper()} ({f['points']} points)  {f['client']} -> {shown(f['server'])}  port {', '.join(map(str, f['ports']))}")
+        if brief:
+            continue
         out += [f"  +{x['points']}  {shown_text(x['what'])}  [{x['log']}, {x['times']}x, {x['technique']}]" for x in f["reasons"]]
         out += [f"  file  {h['sha256']}" for h in f["files"]] + [""]
+    if brief:
+        return "\n".join(out + ["", f"{c['looked_at_and_not_reported']} other outside servers were checked and stayed under {MEDIUM} points."])
     for ip, rows in c["how_it_may_have_started"].items():
         if rows:
             out.append(f"WHERE TO LOOK FOR THE START  unknown sites {ip} visited just before (most are normal)")
@@ -99,5 +107,4 @@ def as_text(c: dict) -> str:
 
 
 def shown_text(text: str) -> str:
-    import re
     return re.sub(r"\b(?=[a-z0-9-]*[a-z])[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|top|xyz|info|ru|cc|io|me|shop|site|live|icu|pro|biz|cyou|click)\b", lambda m: shown(m[0]), text)

@@ -1,0 +1,18 @@
+{
+ "about": "A small synthetic mix of applications, made for testing.",
+ "url": "https://s3.amazonaws.com/tcpreplay-pcap-files/smallFlows.pcap",
+ "sha256": "77d06d3f33f1a95fb9f2610f20ead8ce978449077d6ba22d4945b85bd48f75d1",
+ "computers": 4,
+ "minutes": 5.0,
+ "without_alerts": {
+  "infected": 0,
+  "warnings": 2,
+  "servers": 239
+ },
+ "with_alerts": {
+  "infected": 0,
+  "warnings": 2,
+  "servers": 239
+ },
+ "rules_sha256": "4cc9e60938f3b24d97d4659c0dc5d7055990d5f0cc5f3ec1989aa1994e681308"
+}

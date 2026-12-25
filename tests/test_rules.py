@@ -8,6 +8,7 @@ from pathlib import Path
 from nettrace.conclude import conclude, score, shown
 from nettrace.detect import analyse, known, steady
 from nettrace.logs import Logs
+from nettrace.report import report
 
 PC, WEB = "10.0.0.5", "93.184.216.34"
 
@@ -42,12 +43,15 @@ class Net:
     def add(self, log, row):
         self.rows.setdefault(log, []).append(row)
 
+    def save(self, folder):
+        for log, rows in self.rows.items():
+            with gzip.open(folder / f"{log}.json.gz", "wt") as f:
+                f.writelines(json.dumps(r) + "\n" for r in rows)
+        (folder / "meta.json").write_text(json.dumps({"sha256": "0" * 64}))
+
     def run(self):
         with tempfile.TemporaryDirectory() as d:
-            for log, rows in self.rows.items():
-                with gzip.open(Path(d) / f"{log}.json.gz", "wt") as f:
-                    f.writelines(json.dumps(r) + "\n" for r in rows)
-            (Path(d) / "meta.json").write_text(json.dumps({"sha256": "0" * 64}))
+            self.save(Path(d))
             logs = Logs(Path(d))
             result = analyse(logs)
             return result, conclude(result, logs.meta)
@@ -141,6 +145,19 @@ class Rules(unittest.TestCase):
         self.assertTrue(known("update.microsoft.com"))
         self.assertFalse(known("evilmicrosoft.com"))
         self.assertFalse(known("microsoft.com.evil.example"))
+
+
+class Report(unittest.TestCase):
+    def test_text_from_an_attacker_cannot_run_in_the_report(self):
+        n = Net()
+        evil = "<script>alert(1)</script>"
+        n.web(mime="application/x-dosexec", uri=f"/{evil}", agent=f"curl/{evil}")
+        n.add("dhcp", {"ts": 1e9, "assigned_addr": PC, "host_name": evil})
+        with tempfile.TemporaryDirectory() as d:
+            n.save(Path(d))
+            page = report(Path(d))
+        self.assertNotIn("<script", page.lower())
+        self.assertIn("&lt;script&gt;", page)
 
 
 class Scoring(unittest.TestCase):

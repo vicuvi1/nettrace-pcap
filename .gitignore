@@ -8,3 +8,5 @@ __pycache__/
 *.cap
 *.zip
 *.7z
+node_modules/
+package-lock.json
