@@ -1,0 +1,125 @@
+{
+ "recording": {
+  "sha256": "8fee06d0b1686faab4364f5b7a741e736ad7e713d5ca9299ff9161a4b4d4862e",
+  "from": "2024-09-04 17:32:31",
+  "to": "2024-09-04 18:32:07"
+ },
+ "infected": [
+  {
+   "ip": "172.17.0.99",
+   "mac": "18:3d:a2:b6:8d:c4",
+   "name": "DESKTOP-RNVO9AT",
+   "users": [
+    "afletcher"
+   ],
+   "domain": "bepositive.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, LDAP, NTLM",
+    "user": "Kerberos"
+   },
+   "first_sign": "2024-09-04 17:35:06",
+   "sent_to_suspicious_servers": 19065,
+   "data_taken": "No large upload seen. 19 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "172.17.0.99",
+   "server": "79.124.78.197",
+   "addresses": [
+    "79.124.78.197"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "high",
+   "points": 12,
+   "first": "2024-09-04 17:35:06",
+   "last": "2024-09-04 18:31:55",
+   "connections": 68,
+   "sent": 19065,
+   "received": 8473,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE Win32/Koi Stealer CnC Checkin (GET)",
+     "times": 2,
+     "log": "alerts",
+     "at": "2024-09-04 17:35:12",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    },
+    {
+     "rule": "steady-calls",
+     "points": 3,
+     "what": "called every 78 seconds or so (72% of the gaps), 44 times",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-09-04 17:35:06",
+     "technique": "T1071.001",
+     "innocent": "Chat, monitoring and update programs also call home on a timer.",
+     "next": "Find which program on the computer opens the connection."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 2,
+     "what": "web requests to a bare address instead of a name",
+     "times": 50,
+     "log": "http",
+     "at": "2024-09-04 17:35:07",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
+     "rule": "alert-hunting",
+     "points": 1,
+     "what": "Suricata: ET HUNTING GENERIC SUSPICIOUS POST to Dotted Quad with Fake Browser 1",
+     "times": 48,
+     "log": "alerts",
+     "at": "2024-09-04 17:35:07",
+     "technique": "T1071",
+     "innocent": "Hunting rules are broad on purpose and often match normal software.",
+     "next": "Use it only together with other evidence."
+    },
+    {
+     "rule": "script-client",
+     "points": 1,
+     "what": "the program gave no name, so it was not a browser",
+     "times": 2,
+     "log": "http",
+     "at": "2024-09-04 17:35:11",
+     "technique": "T1059",
+     "innocent": "Administrators and developers use scripts and command-line tools.",
+     "next": "Ask the user if they ran a script at this time."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "172.17.0.99": [
+   {
+    "name": "www.bellantonicioccolato.it",
+    "addresses": [
+     "46.254.34.201"
+    ],
+    "seconds_before": 2,
+    "down": 668525
+   },
+   {
+    "name": "sso.godaddy.com",
+    "addresses": [
+     "23.195.212.189"
+    ],
+    "seconds_before": 26,
+    "down": 30727
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 29
+}

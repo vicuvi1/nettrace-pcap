@@ -1,0 +1,97 @@
+{
+ "recording": {
+  "sha256": "c48854c24223cf7b4e9880ea72a21a877e4138e4ce36df7b7656e5c6c4043f68",
+  "from": "2024-07-30 02:38:48",
+  "to": "2024-07-30 02:48:34"
+ },
+ "infected": [
+  {
+   "ip": "172.16.1.66",
+   "mac": "00:1e:64:ec:f3:08",
+   "name": "DESKTOP-SKBR25F",
+   "users": [
+    "ccollier"
+   ],
+   "domain": "wiresharkworkshop.online",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "Kerberos, LDAP, NTLM",
+    "user": "Kerberos"
+   },
+   "first_sign": "2024-07-30 02:40:07",
+   "sent_to_suspicious_servers": 16854,
+   "data_taken": "No large upload seen. 17 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "172.16.1.66",
+   "server": "141.98.10.79",
+   "addresses": [
+    "141.98.10.79"
+   ],
+   "ports": [
+    12132
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2024-07-30 02:40:05",
+   "last": "2024-07-30 02:48:34",
+   "connections": 1,
+   "sent": 16854,
+   "received": 0,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE STRRAT CnC Checkin",
+     "times": 102,
+     "log": "alerts",
+     "at": "2024-07-30 02:40:07",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "172.16.1.66": [
+   {
+    "name": "repo1.maven.org",
+    "addresses": [
+     "199.232.196.209"
+    ],
+    "seconds_before": 10,
+    "down": 8539450
+   },
+   {
+    "name": "objects.githubusercontent.com",
+    "addresses": [
+     "185.199.110.133"
+    ],
+    "seconds_before": 13,
+    "down": 797468
+   },
+   {
+    "name": "github.com",
+    "addresses": [
+     "140.82.113.3"
+    ],
+    "seconds_before": 14,
+    "down": 7623
+   },
+   {
+    "name": "ip-api.com",
+    "addresses": [
+     "208.95.112.1"
+    ],
+    "seconds_before": 0,
+    "down": 471
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 35
+}
