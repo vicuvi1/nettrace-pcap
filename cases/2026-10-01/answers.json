@@ -1,0 +1,29 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/10/01/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.10.1.128",
+   "mac": "00:22:fb:ec:7e:e7",
+   "name": "DESKTOP-4VGYQX7",
+   "user": "bdiaz"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "download server",
+   "value": "107.175.82.242"
+  },
+  {
+   "what": "program file hash",
+   "value": "b789adce70c028a6d17be45ec34667aa95586350ee0c4057e75b138b1ad35061"
+  },
+  {
+   "what": "control server",
+   "value": "195.63.128.106"
+  }
+ ],
+ "corrections": [
+  "The sheet gives the control server as 195.64.128.106. The recording has no traffic to that address, only to 195.63.128.106 on the same port (443), so .63 is scored. The tool missed it either way."
+ ]
+}

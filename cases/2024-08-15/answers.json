@@ -11,6 +11,10 @@
  ],
  "indicators": [
   {
+   "what": "user's full name",
+   "value": "Pierce Lucero"
+  },
+  {
    "what": "download site",
    "value": "quote.checkfedexexp.com"
   },

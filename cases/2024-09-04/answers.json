@@ -11,6 +11,10 @@
  ],
  "indicators": [
   {
+   "what": "user's full name",
+   "value": "Andrew Fletcher"
+  },
+  {
    "what": "control server",
    "value": "79.124.78.197"
   },

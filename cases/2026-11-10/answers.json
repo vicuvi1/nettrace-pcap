@@ -1,0 +1,26 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/11/10/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.11.10.147",
+   "mac": "00:12:f0:e5:17:43",
+   "name": "DESKTOP-5OMVI3L",
+   "user": "edward.winslow"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "control server",
+   "value": "93.152.209.36"
+  },
+  {
+   "what": "download server",
+   "value": "96.62.224.200"
+  },
+  {
+   "what": "script site",
+   "value": "vericheckusgo.com"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/02/28/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.2.28.88",
+   "mac": "00:19:d1:b2:4d:ad",
+   "name": "DESKTOP-TEYQ2NR",
+   "user": "brolf"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "user's full name",
+   "value": "Becka Rolf"
+  },
+  {
+   "what": "control server",
+   "value": "45.131.214.85"
+  }
+ ]
+}

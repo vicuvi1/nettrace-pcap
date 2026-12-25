@@ -1,0 +1,46 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/08/09/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "172.16.8.49",
+   "mac": "00:12:f0:28:d4:34",
+   "name": "DESKTOP-5NLV63K",
+   "user": "rvance"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "user's full name",
+   "value": "Raymond Vance"
+  },
+  {
+   "what": "control server",
+   "value": "172.64.155.76"
+  },
+  {
+   "what": "control server",
+   "value": "146.59.71.167"
+  },
+  {
+   "what": "control server",
+   "value": "38.182.168.246"
+  },
+  {
+   "what": "control server",
+   "value": "45.130.41.161"
+  },
+  {
+   "what": "control server",
+   "value": "172.67.162.153"
+  },
+  {
+   "what": "control server",
+   "value": "121.54.163.148"
+  }
+ ],
+ "corrections": [
+  "The sheet spells the user's name 'Ryamond'. The tool does not look for full names, so the spelling does not change the mark.",
+  "The six control servers come from the alert list in the exercise. The sheet says more follow but does not list them."
+ ]
+}

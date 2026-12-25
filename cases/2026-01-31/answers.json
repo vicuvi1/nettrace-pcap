@@ -1,0 +1,33 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/01/31/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.1.21.58",
+   "mac": "00:21:5d:c8:0e:f2",
+   "name": "DESKTOP-ES9F3ML",
+   "user": "gwyatt"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "user's full name",
+   "value": "Gabriel Wyatt"
+  },
+  {
+   "what": "control server",
+   "value": "whitepepper.su"
+  },
+  {
+   "what": "later control server",
+   "value": "holiday-forever.cc"
+  },
+  {
+   "what": "later control server",
+   "value": "communicationfirewall-security.cc"
+  }
+ ],
+ "corrections": [
+  "The answer line says 10.1.28.58. The same sheet says 10.1.21.58 further down, and that is the address in the recording, so it is scored."
+ ]
+}

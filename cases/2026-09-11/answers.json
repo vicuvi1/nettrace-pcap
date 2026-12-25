@@ -1,0 +1,25 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2026/09/11/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "10.9.11.135",
+   "mac": "08:d4:0c:7a:29:1e",
+   "name": "DESKTOP-6T17ZFM",
+   "user": "gmcdowell"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "user's full name",
+   "value": "Gabriel McDowell"
+  },
+  {
+   "what": "hacked website",
+   "value": "quadcinema.com"
+  }
+ ],
+ "corrections": [
+  "The answer sheet names no servers. The hacked website comes from the author's extra notes on the exercise page. Those notes also name hodkiewhcz.sbs, but from another run five hours earlier. It is not in this recording, so it is not scored."
+ ]
+}
