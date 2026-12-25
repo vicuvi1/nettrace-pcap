@@ -1,0 +1,28 @@
+{
+ "recording": "2024-11-26.pcap",
+ "sha256": "a38267943a7bf3b0e445d7e51cb0a68b3dee797d67081bc9a033f73d079c0f50",
+ "bytes": 21281925,
+ "zeek": "zeek/zeek@sha256:91a679525d420b6a8024379ec8acc9e2828a196d86d96f9434e2618f3c3763b0",
+ "suricata": "jasonish/suricata@sha256:6f915ca62512c9859e888648765515b73b209dfa8a03a65edf1607f17e11fa51",
+ "rules_sha256": "4cc9e60938f3b24d97d4659c0dc5d7055990d5f0cc5f3ec1989aa1994e681308",
+ "logs": {
+  "analyzer": 10,
+  "conn": 305,
+  "dce_rpc": 53,
+  "dns": 183,
+  "files": 94,
+  "http": 64,
+  "kerberos": 15,
+  "ldap": 24,
+  "ldap_search": 29,
+  "notice": 5,
+  "ntlm": 5,
+  "quic": 4,
+  "smb_files": 8,
+  "smb_mapping": 12,
+  "ssl": 92,
+  "weird": 2,
+  "x509": 29,
+  "alerts": 122
+ }
+}

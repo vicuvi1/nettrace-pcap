@@ -1,0 +1,9 @@
+# Loaded on top of Zeek's defaults. Nothing here writes file contents to disk.
+@load policy/tuning/json-logs
+@load policy/protocols/conn/mac-logging
+@load policy/protocols/ssl/validate-certs
+@load policy/frameworks/files/hash-all-files
+redef ignore_checksums = T;
+
+# SHA-256 of files seen in the traffic, so they can be looked up without keeping them.
+event file_new(f: fa_file) { Files::add_analyzer(f, Files::ANALYZER_SHA256); }

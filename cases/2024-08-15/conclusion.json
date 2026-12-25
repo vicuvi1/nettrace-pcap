@@ -1,0 +1,133 @@
+{
+ "recording": {
+  "sha256": "e154de6895c5f0a9edd07b1279b33014507236dbb44a449790c255b87a327a3c",
+  "from": "2024-08-15 00:09:43",
+  "to": "2024-08-15 00:42:26"
+ },
+ "infected": [
+  {
+   "ip": "10.8.15.133",
+   "mac": "00:1c:bf:03:54:82",
+   "name": "DESKTOP-H8ALZBV",
+   "users": [
+    "plucero"
+   ],
+   "domain": "lafontainebleu.org",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2024-08-15 00:11:59",
+   "sent_to_suspicious_servers": 443806,
+   "data_taken": "No large upload seen. 444 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.8.15.133",
+   "server": "72.5.43.29",
+   "addresses": [
+    "72.5.43.29"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "high",
+   "points": 15,
+   "first": "2024-08-15 00:11:58",
+   "last": "2024-08-15 00:42:26",
+   "connections": 308,
+   "sent": 443806,
+   "received": 227609,
+   "files": [
+    {
+     "sha256": "b7aec5f73d2a6bbd8cd920edb4760e2edadc98c3a45bf4fa994d47ca9cbd02f6",
+     "type": "application/x-dosexec",
+     "bytes": 159232,
+     "path": "/data/0f60a3e7baecf2748b1c8183ed37d1e4"
+    }
+   ],
+   "reasons": [
+    {
+     "rule": "program-by-address",
+     "points": 5,
+     "what": "downloaded a Windows program (159 KB): /data/0f60a3e7baecf2748b1c8183ed37d1e4",
+     "times": 1,
+     "log": "files",
+     "at": "2024-08-15 00:12:00",
+     "technique": "T1105",
+     "innocent": "Some devices and in-house tools download updates from a plain address.",
+     "next": "Look the file hash up on VirusTotal. Do not run the file."
+    },
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE Possible Windows executable sent when remote host claims to send html content",
+     "times": 307,
+     "log": "alerts",
+     "at": "2024-08-15 00:12:00",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 2,
+     "what": "web requests to a bare address instead of a name",
+     "times": 308,
+     "log": "http",
+     "at": "2024-08-15 00:11:59",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
+     "rule": "odd-browser-name",
+     "points": 2,
+     "what": "claims to be a browser no one uses any more: 'Mozilla / 5.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.0'",
+     "times": 306,
+     "log": "http",
+     "at": "2024-08-15 00:13:00",
+     "technique": "T1071.001",
+     "innocent": "Old or home-made programs send strange browser names.",
+     "next": "Search for the exact text."
+    },
+    {
+     "rule": "alert-hunting",
+     "points": 1,
+     "what": "Suricata: ET HUNTING SUSPICIOUS Dotted Quad Host MZ Response",
+     "times": 4,
+     "log": "alerts",
+     "at": "2024-08-15 00:12:00",
+     "technique": "T1071",
+     "innocent": "Hunting rules are broad on purpose and often match normal software.",
+     "next": "Use it only together with other evidence."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.8.15.133": [
+   {
+    "name": "quote.checkfedexexp.com",
+    "addresses": [
+     "104.21.55.70"
+    ],
+    "seconds_before": 61,
+    "down": 2769441
+   },
+   {
+    "name": "business.checkfedexexp.com",
+    "addresses": [
+     "104.21.55.70",
+     "172.67.170.159"
+    ],
+    "seconds_before": 61,
+    "down": 1417204
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 58
+}

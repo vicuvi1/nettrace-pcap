@@ -1,0 +1,10 @@
+out/
+.work/
+__pycache__/
+*.pyc
+# Recordings can hold live malware. They never belong in this repository.
+*.pcap
+*.pcapng
+*.cap
+*.zip
+*.7z
