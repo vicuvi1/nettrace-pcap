@@ -19,16 +19,15 @@
     "user": "Kerberos"
    },
    "first_sign": "2026-01-27 23:05:34",
-   "sent_to_suspicious_servers": 2106554,
+   "sent_to_suspicious_servers": 2104132,
    "data_taken": "No large upload seen. 2.1 MB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
   {
    "client": "10.1.21.58",
-   "server": "cloudflare-ech.com",
+   "server": "arch.filemegahab4.sbs",
    "addresses": [
-    "104.21.22.231",
     "104.21.46.67"
    ],
    "ports": [
@@ -36,20 +35,20 @@
    ],
    "confidence": "medium",
    "points": 3,
-   "first": "2026-01-27 23:04:49",
+   "first": "2026-01-27 23:04:52",
    "last": "2026-01-27 23:05:14",
-   "connections": 2,
-   "sent": 5005,
-   "received": 15190465,
+   "connections": 1,
+   "sent": 2583,
+   "received": 15185976,
    "files": [],
    "reasons": [
     {
      "rule": "came-before",
      "points": 3,
-     "what": "sent 15.2 MB to this computer, starting 45 seconds before the first strong sign",
+     "what": "sent 15.2 MB to this computer, starting 42 seconds before the first strong sign",
      "times": 1,
      "log": "conn",
-     "at": "2026-01-27 23:04:49",
+     "at": "2026-01-27 23:04:52",
      "technique": "T1189",
      "innocent": "The user may simply have downloaded something large around the same time.",
      "next": "Open the browser history on the disk copy and see what was downloaded."
@@ -140,9 +139,17 @@
     ],
     "seconds_before": 44,
     "down": 43022
+   },
+   {
+    "name": "hiyter.com",
+    "addresses": [
+     "104.21.22.231"
+    ],
+    "seconds_before": 45,
+    "down": 4489
    }
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 55
+ "looked_at_and_not_reported": 56
 }

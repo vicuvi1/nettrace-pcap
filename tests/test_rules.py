@@ -89,6 +89,21 @@ class Rules(unittest.TestCase):
         n.conn(port=12132, service=None, up=9000, down=0, duration=300.0, orig_pkts=100, history="ShADa")
         self.assertEqual(self.reasons(n)[0], {"raw-channel", "one-sided"})
 
+    def test_unknown_protocol_on_the_web_port_is_only_a_supporting_sign(self):
+        n = Net()
+        n.conn(port=443, service=None, up=80_000, down=9_000_000, duration=2000.0)
+        n.tls(5)
+        names, r = self.reasons(n)
+        self.assertEqual(names, {"not-web-on-web-port", "nameless-tls"})
+        self.assertEqual(r.infected(), [])
+
+    def test_hidden_name_is_taken_from_dns(self):
+        n = Net()
+        n.add("dns", {"ts": 1e9, "id.orig_h": PC, "id.orig_p": 5000, "id.resp_p": 53, "query": "real-name.example", "answers": ["104.21.1.1"]})
+        n.tls(1, name="cloudflare-ech.com", server="104.21.1.1", down=3_000_000)
+        n.web(30, mime="application/x-dosexec", uri="/x", agent="")
+        self.assertIn("real-name.example", [f["server"] for f in n.run()[1]["findings"]])
+
     def test_flash_video_is_ignored(self):
         n = Net()
         n.conn(port=1935, service=None, up=9000, down=900000, duration=300.0)

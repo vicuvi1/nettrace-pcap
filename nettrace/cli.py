@@ -55,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             total: Counter = Counter()
             for case in args.case:
+                if not (case / "answers.json").exists():
+                    print(f"{case.name}: no answers were published, so it cannot be scored")
+                    continue
                 s = score(json.loads((case / ("first-conclusion.json" if args.first else "conclusion.json")).read_text()), json.loads((case / "answers.json").read_text()))
                 print(f"{case.name}: {s['found']} of {s['total']} found, {s['lead_only']} only as a lead, {s['missed']} missed")
                 total.update(found=s["found"], total=s["total"], lead=s["lead_only"], missed=s["missed"], wrong=len(s["wrongly_called_infected"]))

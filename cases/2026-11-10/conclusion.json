@@ -19,8 +19,8 @@
     "user": "Kerberos"
    },
    "first_sign": "2026-11-10 18:22:07",
-   "sent_to_suspicious_servers": 63887,
-   "data_taken": "No large upload seen. 64 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "sent_to_suspicious_servers": 61489,
+   "data_taken": "No large upload seen. 61 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
@@ -57,9 +57,8 @@
   },
   {
    "client": "10.11.10.147",
-   "server": "cloudflare-ech.com",
+   "server": "manageradsforsites.com",
    "addresses": [
-    "104.21.42.198",
     "104.21.68.221"
    ],
    "ports": [
@@ -67,20 +66,20 @@
    ],
    "confidence": "medium",
    "points": 3,
-   "first": "2026-11-10 18:20:43",
+   "first": "2026-11-10 18:20:44",
    "last": "2026-11-10 18:27:26",
-   "connections": 4,
-   "sent": 9240,
-   "received": 5859225,
+   "connections": 3,
+   "sent": 6842,
+   "received": 5853955,
    "files": [],
    "reasons": [
     {
      "rule": "came-before",
      "points": 3,
-     "what": "sent 5.9 MB to this computer, starting 84 seconds before the first strong sign",
+     "what": "sent 5.9 MB to this computer, starting 83 seconds before the first strong sign",
      "times": 1,
      "log": "conn",
-     "at": "2026-11-10 18:20:43",
+     "at": "2026-11-10 18:20:44",
      "technique": "T1189",
      "innocent": "The user may simply have downloaded something large around the same time.",
      "next": "Open the browser history on the disk copy and see what was downloaded."
@@ -285,9 +284,17 @@
     ],
     "seconds_before": 94,
     "down": 5291
+   },
+   {
+    "name": "wuntred.com",
+    "addresses": [
+     "104.21.42.198"
+    ],
+    "seconds_before": 84,
+    "down": 5270
    }
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 49
+ "looked_at_and_not_reported": 50
 }

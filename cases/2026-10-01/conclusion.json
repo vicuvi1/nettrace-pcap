@@ -19,8 +19,8 @@
     "user": "Kerberos"
    },
    "first_sign": "2026-10-01 19:30:36",
-   "sent_to_suspicious_servers": 12060,
-   "data_taken": "No large upload seen. 12 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "sent_to_suspicious_servers": 95776,
+   "data_taken": "No large upload seen. 96 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
@@ -199,6 +199,48 @@
      "next": "Use it only together with other evidence."
     }
    ]
+  },
+  {
+   "client": "10.10.1.128",
+   "server": "195.63.128.106",
+   "addresses": [
+    "195.63.128.106"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-10-01 19:30:44",
+   "last": "2026-10-01 20:07:57",
+   "connections": 1,
+   "sent": 83716,
+   "received": 13382927,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "not-web-on-web-port",
+     "points": 2,
+     "what": "something that is not web traffic on port 443, open for 2234 seconds, to an address no name was looked up for",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-10-01 19:30:44",
+     "technique": "T1571",
+     "innocent": "Some VPN and remote support programs do this to get through firewalls.",
+     "next": "Look at the first bytes in Wireshark, and find which program opened the connection."
+    },
+    {
+     "rule": "alert-hunting",
+     "points": 1,
+     "what": "Suricata: ET HUNTING Single NULL Byte Port 443 (36x)",
+     "times": 36,
+     "log": "alerts",
+     "at": "2026-10-01 19:32:04",
+     "technique": "T1071",
+     "innocent": "Hunting rules are broad on purpose and often match normal software.",
+     "next": "Use it only together with other evidence."
+    }
+   ]
   }
  ],
  "how_it_may_have_started": {
@@ -222,5 +264,5 @@
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 53
+ "looked_at_and_not_reported": 52
 }

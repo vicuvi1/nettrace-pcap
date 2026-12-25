@@ -36,6 +36,7 @@ RULES = {
     "nameless-tls": (2, "T1573", "A few VPN and phone apps connect without a name.", "Check who owns the address and what program connects."),
     "wrong-port": (2, "T1571", "Some games, phones and VPNs use unusual ports.", "Check what service should use this port."),
     "raw-channel": (2, "T1095", "Games, remote support and calls use their own protocols.", "Look at the first bytes in Wireshark inside an isolated machine."),
+    "not-web-on-web-port": (2, "T1571", "Some VPN and remote support programs do this to get through firewalls.", "Look at the first bytes in Wireshark, and find which program opened the connection."),
     "one-sided": (1, "T1095", "Sensors and logging programs also only send.", "Look at what is sent, and how often."),
     "remote-tool": (3, "T1219", "The IT team may use this remote-control tool.", "Ask IT if the tool is approved and who was connected."),
     "odd-browser-name": (2, "T1071.001", "Old or home-made programs send strange browser names.", "Search for the exact text."),
@@ -157,7 +158,8 @@ def analyse(logs: Logs) -> Result:
         for a in d.get("answers") or []:
             if is_ip(a):
                 lookup[(d["id.orig_h"], a)] = q
-    sni = {s["uid"]: s["server_name"].lower() for s in logs["ssl"] if s.get("server_name") and not is_ip(s["server_name"])}
+    # Encrypted Client Hello hides the real name behind this one. The DNS lookup still shows it.
+    sni = {s["uid"]: s["server_name"].lower() for s in logs["ssl"] if s.get("server_name") and not is_ip(s["server_name"]) and s["server_name"] != "cloudflare-ech.com"}
     http_host = {}
     for h in logs["http"]:
         host = (h.get("host") or "").lower().split(":")[0]
@@ -192,6 +194,8 @@ def analyse(logs: Logs) -> Result:
             continue
         if ("http" in service and port == 443) or ("ssl" in service and port not in TLS_PORTS):
             f.add("wrong-port", f"{'plain web traffic' if 'http' in service else 'encrypted traffic'} on port {port}", "conn", c["ts"])
+        if not service and is_ip(f.target) and port == 443 and "h" in (c.get("history") or "") and min(c.get("orig_bytes") or 0, c.get("resp_bytes") or 0) > 500 and (c.get("duration") or 0) >= 60:
+            f.add("not-web-on-web-port", f"something that is not web traffic on port {port}, open for {c['duration']:.0f} seconds, to an address no name was looked up for", "conn", c["ts"])
         if not service and (c.get("resp_bytes") or 0) + (c.get("orig_bytes") or 0) > 500 and "h" in (c.get("history") or "") and port not in WEB_PORTS | TLS_PORTS | VIDEO_PORTS:
             f.add("raw-channel", f"a protocol Zeek does not know on port {port}, open for {c.get('duration') or 0:.0f} seconds", "conn", c["ts"])
             if not c.get("resp_bytes") and (c.get("orig_pkts") or 0) >= 50 and (c.get("duration") or 0) >= 60:
