@@ -1,0 +1,128 @@
+{
+ "recording": {
+  "sha256": "3dc470f5490ec15b4024c513e87c67e0b17caeae2a2ce3d83541be24ef407e61",
+  "from": "2026-02-28 19:55:06",
+  "to": "2026-03-01 00:16:30"
+ },
+ "infected": [
+  {
+   "ip": "10.2.28.88",
+   "mac": "00:19:d1:b2:4d:ad",
+   "name": "DESKTOP-TEYQ2NR",
+   "users": [
+    "brolf"
+   ],
+   "domain": "easyas123.tech",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-02-28 19:55:51",
+   "sent_to_suspicious_servers": 64222,
+   "data_taken": "No large upload seen. 64 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.2.28.88",
+   "server": "www.fmcsa.dot.gov",
+   "addresses": [
+    "23.64.147.24"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-02-28 19:55:50",
+   "last": "2026-02-28 19:56:44",
+   "connections": 1,
+   "sent": 2699,
+   "received": 1088593,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 1.1 MB to this computer, starting 0 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-02-28 19:55:50",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.2.28.88",
+   "server": "45.131.214.85",
+   "addresses": [
+    "45.131.214.85"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 9,
+   "first": "2026-02-28 19:55:51",
+   "last": "2026-03-01 00:16:28",
+   "connections": 1,
+   "sent": 61523,
+   "received": 532,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "remote-tool",
+     "points": 3,
+     "what": "the program calls itself 'NetSupport Manager/1.3' (NetSupport Manager, a remote-control tool)",
+     "times": 264,
+     "log": "http",
+     "at": "2026-02-28 19:55:51",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "steady-calls",
+     "points": 3,
+     "what": "called every 60 seconds or so (100% of the gaps), 264 times",
+     "times": 1,
+     "log": "http",
+     "at": "2026-02-28 19:55:51",
+     "technique": "T1071.001",
+     "innocent": "Chat, monitoring and update programs also call home on a timer.",
+     "next": "Find which program on the computer opens the connection."
+    },
+    {
+     "rule": "wrong-port",
+     "points": 2,
+     "what": "plain web traffic on port 443",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-02-28 19:55:51",
+     "technique": "T1571",
+     "innocent": "Some games, phones and VPNs use unusual ports.",
+     "next": "Check what service should use this port."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 264,
+     "log": "http",
+     "at": "2026-02-28 19:55:51",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.2.28.88": []
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 35
+}

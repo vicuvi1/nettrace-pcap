@@ -1,0 +1,95 @@
+{
+ "recording": {
+  "sha256": "21bb800849459709a7ceb5513573b2b20f090ffccd00eb89b9886feedd47a2df",
+  "from": "2026-09-11 20:05:55",
+  "to": "2026-09-11 20:27:05"
+ },
+ "infected": [
+  {
+   "ip": "10.9.11.135",
+   "mac": "08:d4:0c:7a:29:1e",
+   "name": "DESKTOP-6T17ZFM",
+   "users": [
+    "gmcdowell"
+   ],
+   "domain": "overhands.org",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-09-11 20:05:56",
+   "sent_to_suspicious_servers": 27382,
+   "data_taken": "No large upload seen. 27 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.9.11.135",
+   "server": "quadcinema.com",
+   "addresses": [
+    "104.196.13.170"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-09-11 20:05:55",
+   "last": "2026-09-11 20:06:42",
+   "connections": 1,
+   "sent": 8424,
+   "received": 2097814,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 2.1 MB to this computer, starting 0 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-09-11 20:05:55",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.9.11.135",
+   "server": "aatthews.cfd",
+   "addresses": [
+    "172.67.205.86"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2026-09-11 20:05:56",
+   "last": "2026-09-11 20:06:42",
+   "connections": 3,
+   "sent": 18958,
+   "received": 111238,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (aatthews .cfd) (2x)",
+     "times": 2,
+     "log": "alerts",
+     "at": "2026-09-11 20:05:56",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.9.11.135": []
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 34
+}

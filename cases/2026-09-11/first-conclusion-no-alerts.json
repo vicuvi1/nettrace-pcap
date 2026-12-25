@@ -1,0 +1,12 @@
+{
+ "recording": {
+  "sha256": "21bb800849459709a7ceb5513573b2b20f090ffccd00eb89b9886feedd47a2df",
+  "from": "2026-09-11 20:05:55",
+  "to": "2026-09-11 20:27:05"
+ },
+ "infected": [],
+ "findings": [],
+ "how_it_may_have_started": {},
+ "spread": [],
+ "looked_at_and_not_reported": 36
+}

@@ -1,0 +1,293 @@
+{
+ "recording": {
+  "sha256": "b52bd2a4ec9d747266206e10df01283197cc3e8ace8af20f1c1e5fb8f0b61533",
+  "from": "2026-11-10 18:19:52",
+  "to": "2026-11-10 20:24:53"
+ },
+ "infected": [
+  {
+   "ip": "10.11.10.147",
+   "mac": "00:12:f0:e5:17:43",
+   "name": "DESKTOP-5OMVI3L",
+   "users": [
+    "edward.winslow"
+   ],
+   "domain": "theluckyturkey.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-11-10 18:22:07",
+   "sent_to_suspicious_servers": 63887,
+   "data_taken": "No large upload seen. 64 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.11.10.147",
+   "server": "crownherliving.com",
+   "addresses": [
+    "66.223.49.89"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-11-10 18:20:43",
+   "last": "2026-11-10 18:25:25",
+   "connections": 6,
+   "sent": 24823,
+   "received": 811484,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 811 KB to this computer, starting 84 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-11-10 18:20:43",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.11.10.147",
+   "server": "cloudflare-ech.com",
+   "addresses": [
+    "104.21.42.198",
+    "104.21.68.221"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-11-10 18:20:43",
+   "last": "2026-11-10 18:27:26",
+   "connections": 4,
+   "sent": 9240,
+   "received": 5859225,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 5.9 MB to this computer, starting 84 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-11-10 18:20:43",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.11.10.147",
+   "server": "www.python.org",
+   "addresses": [
+    "167.82.48.223"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-11-10 18:21:52",
+   "last": "2026-11-10 18:21:58",
+   "connections": 1,
+   "sent": 458,
+   "received": 11086340,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 11.1 MB to this computer, starting 15 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-11-10 18:21:52",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.11.10.147",
+   "server": "96.62.224.200",
+   "addresses": [
+    "96.62.224.200"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "medium",
+   "points": 4,
+   "first": "2026-11-10 18:21:58",
+   "last": "2026-11-10 18:22:00",
+   "connections": 1,
+   "sent": 118,
+   "received": 6045566,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 6.0 MB to this computer, starting 9 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-11-10 18:21:58",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 1,
+     "log": "http",
+     "at": "2026-11-10 18:21:59",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    }
+   ]
+  },
+  {
+   "client": "10.11.10.147",
+   "server": "93.152.209.36",
+   "addresses": [
+    "93.152.209.36"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 11,
+   "first": "2026-11-10 18:22:07",
+   "last": "2026-11-10 20:24:25",
+   "connections": 1,
+   "sent": 29248,
+   "received": 534,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "remote-tool",
+     "points": 3,
+     "what": "the program calls itself 'NetSupport Manager/1.3' (NetSupport Manager, a remote-control tool)",
+     "times": 125,
+     "log": "http",
+     "at": "2026-11-10 18:22:07",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "steady-calls",
+     "points": 3,
+     "what": "called every 60 seconds or so (100% of the gaps), 125 times",
+     "times": 1,
+     "log": "http",
+     "at": "2026-11-10 18:22:07",
+     "technique": "T1071.001",
+     "innocent": "Chat, monitoring and update programs also call home on a timer.",
+     "next": "Find which program on the computer opens the connection."
+    },
+    {
+     "rule": "wrong-port",
+     "points": 2,
+     "what": "plain web traffic on port 443",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-11-10 18:22:07",
+     "technique": "T1571",
+     "innocent": "Some games, phones and VPNs use unusual ports.",
+     "next": "Check what service should use this port."
+    },
+    {
+     "rule": "alert-remote",
+     "points": 2,
+     "what": "Suricata: ET REMOTE_ACCESS NetSupport Remote Admin Checkin (125x); ET REMOTE_ACCESS NetSupport Remote Admin Response (2x)",
+     "times": 127,
+     "log": "alerts",
+     "at": "2026-11-10 18:22:07",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 125,
+     "log": "http",
+     "at": "2026-11-10 18:22:07",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.11.10.147": [
+   {
+    "name": "bronkbuilder-website-assets.s3.us-east-2.amazonaws.com",
+    "addresses": [
+     "3.5.129.54"
+    ],
+    "seconds_before": 84,
+    "down": 211630
+   },
+   {
+    "name": "ep1.adtrafficquality.google",
+    "addresses": [
+     "173.194.208.156"
+    ],
+    "seconds_before": 95,
+    "down": 19066
+   },
+   {
+    "name": "vericheckusgo.com",
+    "addresses": [
+     "96.62.224.200"
+    ],
+    "seconds_before": 18,
+    "down": 16306
+   },
+   {
+    "name": "csp.withgoogle.com",
+    "addresses": [
+     "142.250.114.141"
+    ],
+    "seconds_before": 95,
+    "down": 7288
+   },
+   {
+    "name": "adsmanagertgo.click",
+    "addresses": [
+     "172.67.217.8"
+    ],
+    "seconds_before": 83,
+    "down": 6349
+   },
+   {
+    "name": "ep2.adtrafficquality.google",
+    "addresses": [
+     "142.250.115.132"
+    ],
+    "seconds_before": 94,
+    "down": 5291
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 49
+}

@@ -1,0 +1,95 @@
+{
+ "recording": {
+  "sha256": "33e274d7246f4eca8fbe7337c465c7ded077cd650d5d4d42481cad822c962741",
+  "from": "2025-06-13 15:33:55",
+  "to": "2025-06-13 16:08:23"
+ },
+ "infected": [
+  {
+   "ip": "10.6.13.133",
+   "mac": "24:77:03:ac:97:df",
+   "name": "DESKTOP-5AVE44C",
+   "users": [
+    "rgaines"
+   ],
+   "domain": "massfriction.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2025-06-13 15:34:46",
+   "sent_to_suspicious_servers": 14258,
+   "data_taken": "No large upload seen. 14 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.6.13.133",
+   "server": "www.truglomedspa.com",
+   "addresses": [
+    "205.174.24.80"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2025-06-13 15:34:45",
+   "last": "2025-06-13 15:34:53",
+   "connections": 1,
+   "sent": 9220,
+   "received": 844812,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 845 KB to this computer, starting 1 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2025-06-13 15:34:45",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.6.13.133",
+   "server": "hillcoweb.com",
+   "addresses": [
+    "67.217.228.199"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2025-06-13 15:34:46",
+   "last": "2025-06-13 15:35:00",
+   "connections": 2,
+   "sent": 5038,
+   "received": 33216,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET EXPLOIT_KIT LandUpdate808 Domain in DNS Lookup (hillcoweb .com) (2x); ET EXPLOIT_KIT LandUpdate808 Domain in TLS SNI (hillcoweb .com) (2x)",
+     "times": 4,
+     "log": "alerts",
+     "at": "2025-06-13 15:34:46",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.6.13.133": []
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 58
+}

@@ -1,0 +1,12 @@
+{
+ "recording": {
+  "sha256": "33e274d7246f4eca8fbe7337c465c7ded077cd650d5d4d42481cad822c962741",
+  "from": "2025-06-13 15:33:55",
+  "to": "2025-06-13 16:08:23"
+ },
+ "infected": [],
+ "findings": [],
+ "how_it_may_have_started": {},
+ "spread": [],
+ "looked_at_and_not_reported": 60
+}

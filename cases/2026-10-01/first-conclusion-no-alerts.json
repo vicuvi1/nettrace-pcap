@@ -1,0 +1,215 @@
+{
+ "recording": {
+  "sha256": "287d6dee90cfef71f98a97c42e30444608de2cf59d2f7392a0a6df8dbbc8274b",
+  "from": "2026-10-01 19:27:27",
+  "to": "2026-10-01 20:07:58"
+ },
+ "infected": [
+  {
+   "ip": "10.10.1.128",
+   "mac": "00:22:fb:ec:7e:e7",
+   "name": "DESKTOP-4VGYQX7",
+   "users": [
+    "bdiaz"
+   ],
+   "domain": "natureforce.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-10-01 19:30:36",
+   "sent_to_suspicious_servers": 12060,
+   "data_taken": "No large upload seen. 12 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.10.1.128",
+   "server": "www.ars-soar.com",
+   "addresses": [
+    "54.201.5.185"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-10-01 19:28:30",
+   "last": "2026-10-01 19:29:33",
+   "connections": 1,
+   "sent": 6828,
+   "received": 509502,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 510 KB to this computer, starting 126 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-10-01 19:28:30",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.10.1.128",
+   "server": "sorrelapse.best",
+   "addresses": [
+    "44.203.10.190"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-10-01 19:28:31",
+   "last": "2026-10-01 19:30:35",
+   "connections": 1,
+   "sent": 3626,
+   "received": 1742611,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 1.7 MB to this computer, starting 126 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-10-01 19:28:31",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.10.1.128",
+   "server": "holtandberyl.com",
+   "addresses": [
+    "35.170.55.9"
+   ],
+   "ports": [
+    80,
+    443
+   ],
+   "confidence": "medium",
+   "points": 4,
+   "first": "2026-10-01 19:29:00",
+   "last": "2026-10-01 19:29:03",
+   "connections": 4,
+   "sent": 1501,
+   "received": 1173911,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 1.2 MB to this computer, starting 97 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-10-01 19:29:00",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    },
+    {
+     "rule": "script-client",
+     "points": 1,
+     "what": "the program calls itself 'curl/8.21.0', so it was not a browser",
+     "times": 2,
+     "log": "http",
+     "at": "2026-10-01 19:29:00",
+     "technique": "T1059",
+     "innocent": "Administrators and developers use scripts and command-line tools.",
+     "next": "Ask the user if they ran a script at this time."
+    }
+   ]
+  },
+  {
+   "client": "10.10.1.128",
+   "server": "107.175.82.242",
+   "addresses": [
+    "107.175.82.242"
+   ],
+   "ports": [
+    9000
+   ],
+   "confidence": "high",
+   "points": 7,
+   "first": "2026-10-01 19:30:36",
+   "last": "2026-10-01 19:30:38",
+   "connections": 1,
+   "sent": 105,
+   "received": 1647168,
+   "files": [
+    {
+     "sha256": "b789adce70c028a6d17be45ec34667aa95586350ee0c4057e75b138b1ad35061",
+     "type": "application/x-dosexec",
+     "bytes": 1646592,
+     "path": "/wilow/runner_ilove.exe"
+    }
+   ],
+   "reasons": [
+    {
+     "rule": "program-by-address",
+     "points": 5,
+     "what": "downloaded a Windows program (1.6 MB): /wilow/runner_ilove.exe",
+     "times": 1,
+     "log": "files",
+     "at": "2026-10-01 19:30:36",
+     "technique": "T1105",
+     "innocent": "Some devices and in-house tools download updates from a plain address.",
+     "next": "Look the file hash up on VirusTotal. Do not run the file."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 1,
+     "log": "http",
+     "at": "2026-10-01 19:30:36",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
+     "rule": "script-client",
+     "points": 1,
+     "what": "the program calls itself 'curl/8.21.0', so it was not a browser",
+     "times": 1,
+     "log": "http",
+     "at": "2026-10-01 19:30:36",
+     "technique": "T1059",
+     "innocent": "Administrators and developers use scripts and command-line tools.",
+     "next": "Ask the user if they ran a script at this time."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.10.1.128": [
+   {
+    "name": "ep1.adtrafficquality.google",
+    "addresses": [
+     "142.251.186.157"
+    ],
+    "seconds_before": 144,
+    "down": 18725
+   },
+   {
+    "name": "ep2.adtrafficquality.google",
+    "addresses": [
+     "142.250.113.132"
+    ],
+    "seconds_before": 143,
+    "down": 5245
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 53
+}

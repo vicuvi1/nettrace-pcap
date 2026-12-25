@@ -1,0 +1,187 @@
+{
+ "recording": {
+  "sha256": "0ea6b597732a9ce6af9a7e3adff4512c9a91b4bce27184c8fdeb746f05cce170",
+  "from": "2026-08-09 02:07:32",
+  "to": "2026-08-09 02:21:32"
+ },
+ "infected": [
+  {
+   "ip": "172.16.8.49",
+   "mac": "00:12:f0:28:d4:34",
+   "name": "DESKTOP-5NLV63K",
+   "users": [
+    "rvance"
+   ],
+   "domain": "firsttolast.tech",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, Kerberos, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-08-09 02:18:31",
+   "sent_to_suspicious_servers": 371,
+   "data_taken": "No large upload seen. 371 bytes went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "172.16.8.49",
+   "server": "173.46.81.201",
+   "addresses": [
+    "173.46.81.201"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "high",
+   "points": 6,
+   "first": "2026-08-09 02:18:31",
+   "last": "2026-08-09 02:18:41",
+   "connections": 1,
+   "sent": 371,
+   "received": 383922,
+   "files": [
+    {
+     "sha256": "34abe16dfbf44cc28d35daf825d465f24c15e6e1483f3880e67c8a8458342da3",
+     "type": "application/x-dosexec",
+     "bytes": 383400,
+     "path": "/c/msdownload/update/software/defu/2026/08/am_delta_patch_1.457.70.0_4083ee5b720"
+    }
+   ],
+   "reasons": [
+    {
+     "rule": "program-by-address",
+     "points": 5,
+     "what": "downloaded a Windows program (383 KB): /c/msdownload/update/software/defu/2026/08/am_delta_patch_1.457.70.0_4083ee5b720",
+     "times": 1,
+     "log": "files",
+     "at": "2026-08-09 02:18:31",
+     "technique": "T1105",
+     "innocent": "Some devices and in-house tools download updates from a plain address.",
+     "next": "Look the file hash up on VirusTotal. Do not run the file."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 1,
+     "log": "http",
+     "at": "2026-08-09 02:18:31",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "172.16.8.49": [
+   {
+    "name": "www.taibeinan.cc",
+    "addresses": [
+     "38.182.168.246"
+    ],
+    "seconds_before": 240,
+    "down": 223685
+   },
+   {
+    "name": "otelrules.svc.static.microsoft",
+    "addresses": [
+     "150.171.110.210"
+    ],
+    "seconds_before": 242,
+    "down": 221841
+   },
+   {
+    "name": "imap.gmail.com",
+    "addresses": [
+     "172.253.113.108"
+    ],
+    "seconds_before": 241,
+    "down": 34521
+   },
+   {
+    "name": "www.grinswakebthu.info",
+    "addresses": [
+     "146.59.71.167"
+    ],
+    "seconds_before": 264,
+    "down": 26772
+   },
+   {
+    "name": "www.earthframe.site",
+    "addresses": [
+     "66.29.149.91"
+    ],
+    "seconds_before": 97,
+    "down": 8480
+   },
+   {
+    "name": "augloop.svc.cloud.microsoft",
+    "addresses": [
+     "23.103.231.14"
+    ],
+    "seconds_before": 223,
+    "down": 8042
+   },
+   {
+    "name": "www.titanium303.com",
+    "addresses": [
+     "172.67.162.153"
+    ],
+    "seconds_before": 183,
+    "down": 7523
+   },
+   {
+    "name": "www.www-bet456.co",
+    "addresses": [
+     "172.67.219.130"
+    ],
+    "seconds_before": 17,
+    "down": 6500
+   },
+   {
+    "name": "www.kentmediallc.com",
+    "addresses": [
+     "199.192.27.50"
+    ],
+    "seconds_before": 122,
+    "down": 3999
+   },
+   {
+    "name": "www.legenda-sochi.com",
+    "addresses": [
+     "45.130.41.161"
+    ],
+    "seconds_before": 208,
+    "down": 3858
+   },
+   {
+    "name": "www.z61gqw.beer",
+    "addresses": [
+     "156.247.51.39"
+    ],
+    "seconds_before": 42,
+    "down": 3144
+   },
+   {
+    "name": "www.21207628.shop",
+    "addresses": [
+     "121.54.163.148"
+    ],
+    "seconds_before": 159,
+    "down": 2328
+   },
+   {
+    "name": "www.p3x63q.garden",
+    "addresses": [
+     "183.90.186.205"
+    ],
+    "seconds_before": 73,
+    "down": 0
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 76
+}

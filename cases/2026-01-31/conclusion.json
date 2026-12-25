@@ -1,0 +1,148 @@
+{
+ "recording": {
+  "sha256": "f755444d0b6eac847e07b73dea0774084b232d8577f536547a12f39b959d7833",
+  "from": "2026-01-27 23:04:03",
+  "to": "2026-01-27 23:14:27"
+ },
+ "infected": [
+  {
+   "ip": "10.1.21.58",
+   "mac": "00:21:5d:c8:0e:f2",
+   "name": "DESKTOP-ES9F3ML",
+   "users": [
+    "gwyatt"
+   ],
+   "domain": "win11office.com",
+   "learned_from": {
+    "mac": "Ethernet frames",
+    "name": "DHCP, LDAP",
+    "user": "Kerberos"
+   },
+   "first_sign": "2026-01-27 23:05:34",
+   "sent_to_suspicious_servers": 2106554,
+   "data_taken": "No large upload seen. 2.1 MB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+  }
+ ],
+ "findings": [
+  {
+   "client": "10.1.21.58",
+   "server": "cloudflare-ech.com",
+   "addresses": [
+    "104.21.22.231",
+    "104.21.46.67"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2026-01-27 23:04:49",
+   "last": "2026-01-27 23:05:14",
+   "connections": 2,
+   "sent": 5005,
+   "received": 15190465,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 15.2 MB to this computer, starting 45 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-01-27 23:04:49",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.1.21.58",
+   "server": "whooptm.cyou",
+   "addresses": [
+    "62.72.32.156"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2026-01-27 23:05:34",
+   "last": "2026-01-27 23:06:06",
+   "connections": 1,
+   "sent": 3692,
+   "received": 6143,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE Win32/Lumma Stealer Related CnC Domain in DNS Lookup (whooptm .cyou) (2x); ET MALWARE Observed Win32/Lumma Stealer Related Domain (whooptm .cyou) in TLS SNI",
+     "times": 3,
+     "log": "alerts",
+     "at": "2026-01-27 23:05:34",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    }
+   ]
+  },
+  {
+   "client": "10.1.21.58",
+   "server": "whitepepper.su",
+   "addresses": [
+    "153.92.1.49"
+   ],
+   "ports": [
+    80,
+    443
+   ],
+   "confidence": "high",
+   "points": 7,
+   "first": "2026-01-27 23:05:36",
+   "last": "2026-01-27 23:06:06",
+   "connections": 24,
+   "sent": 2097857,
+   "received": 76930,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "alert-malware",
+     "points": 5,
+     "what": "Suricata: ET MALWARE Observed Win32/Lumma Stealer Related Domain (whitepepper .su) in TLS SNI (16x); ET MALWARE Win32/Lumma Stealer Related CnC Domain in DNS Lookup (whitepepper .su) (10x); ET MALWARE Lumma Stealer Victim Fingerprinting Activity",
+     "times": 27,
+     "log": "alerts",
+     "at": "2026-01-27 23:05:36",
+     "technique": "T1071",
+     "innocent": "Rules can match harmless traffic that looks similar.",
+     "next": "Read the rule text and compare it with the matching packets."
+    },
+    {
+     "rule": "steady-calls-named",
+     "points": 2,
+     "what": "called every 2 seconds or so (73% of the gaps), 16 times",
+     "times": 1,
+     "log": "conn",
+     "at": "2026-01-27 23:05:36",
+     "technique": "T1071.001",
+     "innocent": "Web pages that refresh themselves do exactly this.",
+     "next": "Find which program on the computer opens the connection."
+    }
+   ]
+  }
+ ],
+ "how_it_may_have_started": {
+  "10.1.21.58": [
+   {
+    "name": "media.megafilehub4.lat",
+    "addresses": [
+     "104.21.48.156"
+    ],
+    "seconds_before": 44,
+    "down": 43022
+   }
+  ]
+ },
+ "spread": [],
+ "looked_at_and_not_reported": 55
+}
