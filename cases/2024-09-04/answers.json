@@ -1,0 +1,22 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2024/09/04/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "172.17.0.99",
+   "mac": "18:3d:a2:b6:8d:c4",
+   "name": "DESKTOP-RNVO9AT",
+   "user": "afletcher"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "control server",
+   "value": "79.124.78.197"
+  },
+  {
+   "what": "hacked website",
+   "value": "www.bellantonicioccolato.it"
+  }
+ ]
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from .conclude import as_text, conclude, score
@@ -33,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--to", type=Path, default=Path(".work/pcaps"))
     a = sub.add_parser("score", help="compare the saved conclusion with the published answers")
     a.add_argument("case", type=Path, nargs="+")
+    a.add_argument("--first", action="store_true", help="score the first conclusion, written before the answers were opened")
+    a.add_argument("--brief", action="store_true", help="one line per case")
     args = p.parse_args(argv)
     try:
         if args.cmd == "analyse":
@@ -50,15 +53,20 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "fetch":
             print(fetch(args.case, args.to))
         else:
+            total: Counter = Counter()
             for case in args.case:
-                s = score(json.loads((case / "conclusion.json").read_text()), json.loads((case / "answers.json").read_text()))
+                s = score(json.loads((case / ("first-conclusion.json" if args.first else "conclusion.json")).read_text()), json.loads((case / "answers.json").read_text()))
                 print(f"{case.name}: {s['found']} of {s['total']} found, {s['lead_only']} only as a lead, {s['missed']} missed")
+                total.update(found=s["found"], total=s["total"], lead=s["lead_only"], missed=s["missed"], wrong=len(s["wrongly_called_infected"]))
+                if args.brief:
+                    continue
                 for r in s["rows"]:
                     print(f"  {r['result']:<10} {r['what']:<20} {r['answer']}")
                 if s["wrongly_called_infected"]:
                     print("  WRONGLY CALLED INFECTED:", ", ".join(s["wrongly_called_infected"]))
                 if s["reported_but_not_in_answers"]:
                     print("  reported, but not in the answers:", ", ".join(s["reported_but_not_in_answers"]))
+            print(f"total: {total['found']} of {total['total']} found, {total['lead']} only as a lead, {total['missed']} missed, {total['wrong']} wrongly called infected")
     except (OSError, RuntimeError) as e:
         print(f"nettrace: {e}", file=sys.stderr)
         return 2

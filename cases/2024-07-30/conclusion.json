@@ -18,12 +18,74 @@
     "name": "Kerberos, LDAP, NTLM",
     "user": "Kerberos"
    },
-   "first_sign": "2024-07-30 02:40:07",
-   "sent_to_suspicious_servers": 16854,
-   "data_taken": "No large upload seen. 17 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "first_sign": "2024-07-30 02:40:05",
+   "sent_to_suspicious_servers": 20198,
+   "data_taken": "No large upload seen. 20 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
+  {
+   "client": "172.16.1.66",
+   "server": "objects.githubusercontent.com",
+   "addresses": [
+    "185.199.110.133"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-07-30 02:39:53",
+   "last": "2024-07-30 02:39:59",
+   "connections": 1,
+   "sent": 1222,
+   "received": 797468,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 797 KB to this computer, starting 12 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-07-30 02:39:53",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "172.16.1.66",
+   "server": "repo1.maven.org",
+   "addresses": [
+    "199.232.196.209"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-07-30 02:39:56",
+   "last": "2024-07-30 02:40:02",
+   "connections": 3,
+   "sent": 2122,
+   "received": 8539450,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 8.5 MB to this computer, starting 9 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-07-30 02:39:56",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
   {
    "client": "172.16.1.66",
    "server": "141.98.10.79",
@@ -34,7 +96,7 @@
     12132
    ],
    "confidence": "high",
-   "points": 5,
+   "points": 8,
    "first": "2024-07-30 02:40:05",
    "last": "2024-07-30 02:48:34",
    "connections": 1,
@@ -45,13 +107,35 @@
     {
      "rule": "alert-malware",
      "points": 5,
-     "what": "Suricata: ET MALWARE STRRAT CnC Checkin",
+     "what": "Suricata: ET MALWARE STRRAT CnC Checkin (102x)",
      "times": 102,
      "log": "alerts",
      "at": "2024-07-30 02:40:07",
      "technique": "T1071",
      "innocent": "Rules can match harmless traffic that looks similar.",
      "next": "Read the rule text and compare it with the matching packets."
+    },
+    {
+     "rule": "raw-channel",
+     "points": 2,
+     "what": "a protocol Zeek does not know on port 12132, open for 509 seconds",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-07-30 02:40:05",
+     "technique": "T1095",
+     "innocent": "Games, remote support and calls use their own protocols.",
+     "next": "Look at the first bytes in Wireshark inside an isolated machine."
+    },
+    {
+     "rule": "one-sided",
+     "points": 1,
+     "what": "the computer sent 206 packets and the server never sent anything back",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-07-30 02:40:05",
+     "technique": "T1095",
+     "innocent": "Sensors and logging programs also only send.",
+     "next": "Look at what is sent, and how often."
     }
    ]
   }
@@ -59,39 +143,15 @@
  "how_it_may_have_started": {
   "172.16.1.66": [
    {
-    "name": "repo1.maven.org",
-    "addresses": [
-     "199.232.196.209"
-    ],
-    "seconds_before": 10,
-    "down": 8539450
-   },
-   {
-    "name": "objects.githubusercontent.com",
-    "addresses": [
-     "185.199.110.133"
-    ],
-    "seconds_before": 13,
-    "down": 797468
-   },
-   {
     "name": "github.com",
     "addresses": [
      "140.82.113.3"
     ],
-    "seconds_before": 14,
+    "seconds_before": 13,
     "down": 7623
-   },
-   {
-    "name": "ip-api.com",
-    "addresses": [
-     "208.95.112.1"
-    ],
-    "seconds_before": 0,
-    "down": 471
    }
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 35
+ "looked_at_and_not_reported": 33
 }

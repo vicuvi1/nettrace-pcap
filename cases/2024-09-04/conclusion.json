@@ -19,11 +19,42 @@
     "user": "Kerberos"
    },
    "first_sign": "2024-09-04 17:35:06",
-   "sent_to_suspicious_servers": 19065,
-   "data_taken": "No large upload seen. 19 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "sent_to_suspicious_servers": 20667,
+   "data_taken": "No large upload seen. 21 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
+  {
+   "client": "172.17.0.99",
+   "server": "www.bellantonicioccolato.it",
+   "addresses": [
+    "46.254.34.201"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-09-04 17:35:04",
+   "last": "2024-09-04 17:36:46",
+   "connections": 2,
+   "sent": 1602,
+   "received": 668525,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 669 KB to this computer, starting 2 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-09-04 17:35:04",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
   {
    "client": "172.17.0.99",
    "server": "79.124.78.197",
@@ -34,7 +65,7 @@
     80
    ],
    "confidence": "high",
-   "points": 12,
+   "points": 11,
    "first": "2024-09-04 17:35:06",
    "last": "2024-09-04 18:31:55",
    "connections": 68,
@@ -45,7 +76,7 @@
     {
      "rule": "alert-malware",
      "points": 5,
-     "what": "Suricata: ET MALWARE Win32/Koi Stealer CnC Checkin (GET)",
+     "what": "Suricata: ET MALWARE Win32/Koi Stealer CnC Checkin (GET); ET ATTACK_RESPONSE Koi Loader/Stealer CnC Config Inbound",
      "times": 2,
      "log": "alerts",
      "at": "2024-09-04 17:35:12",
@@ -66,7 +97,7 @@
     },
     {
      "rule": "web-to-address",
-     "points": 2,
+     "points": 1,
      "what": "web requests to a bare address instead of a name",
      "times": 50,
      "log": "http",
@@ -78,7 +109,7 @@
     {
      "rule": "alert-hunting",
      "points": 1,
-     "what": "Suricata: ET HUNTING GENERIC SUSPICIOUS POST to Dotted Quad with Fake Browser 1",
+     "what": "Suricata: ET HUNTING GENERIC SUSPICIOUS POST to Dotted Quad with Fake Browser 1 (48x)",
      "times": 48,
      "log": "alerts",
      "at": "2024-09-04 17:35:07",
@@ -103,14 +134,6 @@
  "how_it_may_have_started": {
   "172.17.0.99": [
    {
-    "name": "www.bellantonicioccolato.it",
-    "addresses": [
-     "46.254.34.201"
-    ],
-    "seconds_before": 2,
-    "down": 668525
-   },
-   {
     "name": "sso.godaddy.com",
     "addresses": [
      "23.195.212.189"
@@ -121,5 +144,5 @@
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 29
+ "looked_at_and_not_reported": 28
 }

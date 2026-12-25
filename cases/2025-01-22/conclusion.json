@@ -19,11 +19,42 @@
     "user": "Kerberos"
    },
    "first_sign": "2025-01-22 19:45:56",
-   "sent_to_suspicious_servers": 414491,
-   "data_taken": "No large upload seen. 414 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "sent_to_suspicious_servers": 417205,
+   "data_taken": "No large upload seen. 417 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
+  {
+   "client": "10.1.17.215",
+   "server": "authenticatoor.org",
+   "addresses": [
+    "82.221.136.26"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2025-01-22 19:45:35",
+   "last": "2025-01-22 19:46:50",
+   "connections": 1,
+   "sent": 2714,
+   "received": 2231551,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 2.2 MB to this computer, starting 21 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2025-01-22 19:45:35",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
   {
    "client": "10.1.17.215",
    "server": "5.252.153.241",
@@ -34,7 +65,7 @@
     80
    ],
    "confidence": "high",
-   "points": 21,
+   "points": 20,
    "first": "2025-01-22 19:45:56",
    "last": "2025-01-22 20:38:18",
    "connections": 3,
@@ -64,7 +95,7 @@
     {
      "rule": "alert-malware",
      "points": 5,
-     "what": "Suricata: ET MALWARE Fake Microsoft Teams CnC Payload Request (GET)",
+     "what": "Suricata: ET MALWARE Fake Microsoft Teams CnC Payload Request (GET) (2x); ET MALWARE Fake Microsoft Teams VBS Payload Inbound",
      "times": 3,
      "log": "alerts",
      "at": "2025-01-22 19:45:56",
@@ -107,7 +138,7 @@
     },
     {
      "rule": "web-to-address",
-     "points": 2,
+     "points": 1,
      "what": "web requests to a bare address instead of a name",
      "times": 594,
      "log": "http",
@@ -130,7 +161,7 @@
     {
      "rule": "alert-hunting",
      "points": 1,
-     "what": "Suricata: ET ATTACK_RESPONSE PowerShell NoProfile Command Received In Powershell Stagers",
+     "what": "Suricata: ET ATTACK_RESPONSE PowerShell NoProfile Command Received In Powershell Stagers; ET HUNTING Generic Powershell DownloadString Command; ET HUNTING Generic Powershell DownloadFile Command; ET HUNTING SUSPICIOUS Dotted Quad Host MZ Response",
      "times": 4,
      "log": "alerts",
      "at": "2025-01-22 19:46:25",
@@ -270,14 +301,6 @@
  "how_it_may_have_started": {
   "10.1.17.215": [
    {
-    "name": "authenticatoor.org",
-    "addresses": [
-     "82.221.136.26"
-    ],
-    "seconds_before": 21,
-    "down": 2231551
-   },
-   {
     "name": "appointedtimeagriculture.com",
     "addresses": [
      "217.70.186.109"
@@ -296,5 +319,5 @@
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 100
+ "looked_at_and_not_reported": 99
 }

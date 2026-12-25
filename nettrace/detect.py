@@ -16,6 +16,7 @@ from .hosts import Host, identify
 from .logs import Logs, inside, is_ip, outside
 
 HIGH, MEDIUM = 5, 3
+DELIVERY_SIZE, DELIVERY_WINDOW = 500_000, 300
 
 # reason id: (points, ATT&CK technique, innocent explanation, next check)
 RULES = {
@@ -27,12 +28,15 @@ RULES = {
     "script-download": (4, "T1059", "Administrators do download scripts, but normally from a named company server.", "Read the script text in the recording inside an isolated machine."),
     "archive-download": (2, "T1204.002", "People download zip files every day.", "Find out which link or email led to it, and check the file hash."),
     "disguised-file": (3, "T1036.008", "Badly set up web servers label files wrongly.", "Compare the real file type with the name and label."),
-    "web-to-address": (2, "T1071.001", "Printers, cameras and test servers are often used by address.", "Check who owns the address."),
+    "web-to-address": (1, "T1071.001", "Printers, cameras and test servers are often used by address.", "Check who owns the address."),
+    "came-before": (3, "T1189", "The user may simply have downloaded something large around the same time.", "Open the browser history on the disk copy and see what was downloaded."),
+    "steady-calls-named": (2, "T1071.001", "Web pages that refresh themselves do exactly this.", "Find which program on the computer opens the connection."),
     "steady-calls": (3, "T1071.001", "Chat, monitoring and update programs also call home on a timer.", "Find which program on the computer opens the connection."),
     "self-signed": (3, "T1573.002", "Home routers and in-house systems use certificates they made themselves.", "Compare the certificate with the company's own list."),
     "nameless-tls": (2, "T1573", "A few VPN and phone apps connect without a name.", "Check who owns the address and what program connects."),
     "wrong-port": (2, "T1571", "Some games, phones and VPNs use unusual ports.", "Check what service should use this port."),
-    "raw-channel": (3, "T1095", "Games, remote support and calls use their own protocols.", "Look at the first bytes in Wireshark inside an isolated machine."),
+    "raw-channel": (2, "T1095", "Games, remote support and calls use their own protocols.", "Look at the first bytes in Wireshark inside an isolated machine."),
+    "one-sided": (1, "T1095", "Sensors and logging programs also only send.", "Look at what is sent, and how often."),
     "remote-tool": (3, "T1219", "The IT team may use this remote-control tool.", "Ask IT if the tool is approved and who was connected."),
     "odd-browser-name": (2, "T1071.001", "Old or home-made programs send strange browser names.", "Search for the exact text."),
     "script-client": (1, "T1059", "Administrators and developers use scripts and command-line tools.", "Ask the user if they ran a script at this time."),
@@ -43,6 +47,8 @@ RULES = {
 }
 
 WEB_PORTS = {80, 443, 8080, 8443}
+TLS_PORTS = {443, 465, 587, 636, 853, 989, 990, 993, 995, 5061, 5222, 5223, 8443}
+VIDEO_PORTS = {843, 1935}  # Flash video. The normal office recording is full of it.
 ADDRESS_LOOKUP = {"api.ipify.org", "ipify.org", "ip-api.com", "ipinfo.io", "icanhazip.com", "checkip.dyndns.org", "checkip.amazonaws.com",
                   "ifconfig.me", "myexternalip.com", "api.myip.com", "ipecho.net", "ident.me", "geoplugin.net", "www.geoplugin.net",
                   "ipwho.is", "reallyfreegeoip.org", "api.ip.sb", "wtfismyip.com", "freegeoip.net", "ip.seeip.org", "geo.netsupportsoftware.com"}
@@ -52,7 +58,7 @@ SCRIPT_CLIENTS = re.compile(r"powershell|python|curl/|wget|winhttprequest|autoit
 PROGRAM = ("application/x-dosexec", "application/x-executable", "application/x-mach-o-executable", "application/x-msi", "application/vnd.microsoft.portable-executable")
 ARCHIVE = ("application/zip", "application/x-7z-compressed", "application/x-rar", "application/x-rar-compressed", "application/x-iso9660-image",
            "application/java-archive", "application/vnd.ms-cab-compressed", "application/x-ole-storage", "application/msword")
-SCRIPT_NAME = re.compile(r"\.(ps1|vbs|vbe|js|jse|hta|bat|cmd|wsf|sct|lnk)($|\?)", re.I)
+SCRIPT_NAME = re.compile(r"\.(ps1|vbs|vbe|jse|hta|bat|cmd|wsf|sct|lnk)($|\?)", re.I)
 
 KNOWN = {line.strip() for line in (Path(__file__).parent / "known.txt").read_text().splitlines() if line.strip() and line[0] != "#"}
 
@@ -184,10 +190,12 @@ def analyse(logs: Logs) -> Result:
         service, port = c.get("service") or "", c["id.resp_p"]
         if known(f.target) or c["proto"] != "tcp":
             continue
-        if ("http" in service and port == 443) or ("ssl" in service and port not in (443, 465, 587, 636, 853, 989, 990, 993, 995, 5061, 5223, 8443)):
+        if ("http" in service and port == 443) or ("ssl" in service and port not in TLS_PORTS):
             f.add("wrong-port", f"{'plain web traffic' if 'http' in service else 'encrypted traffic'} on port {port}", "conn", c["ts"])
-        if not service and (c.get("resp_bytes") or 0) + (c.get("orig_bytes") or 0) > 500 and (c.get("resp_bytes") or 0) and port not in WEB_PORTS:
+        if not service and (c.get("resp_bytes") or 0) + (c.get("orig_bytes") or 0) > 500 and "h" in (c.get("history") or "") and port not in WEB_PORTS | TLS_PORTS | VIDEO_PORTS:
             f.add("raw-channel", f"a protocol Zeek does not know on port {port}, open for {c.get('duration') or 0:.0f} seconds", "conn", c["ts"])
+            if not c.get("resp_bytes") and (c.get("orig_pkts") or 0) >= 50 and (c.get("duration") or 0) >= 60:
+                f.add("one-sided", f"the computer sent {c['orig_pkts']} packets and the server never sent anything back", "conn", c["ts"])
         if service in ("ftp", "smtp", "ftp-data"):
             f.add("mail-or-ftp-out", f"direct {service.split('-')[0].upper()} to an outside server", "conn", c["ts"])
 
@@ -264,13 +272,15 @@ def analyse(logs: Logs) -> Result:
         if known(f.target) or 53 in f.ports or 123 in f.ports:
             continue
         beat = steady(sorted(ts))
-        if beat and "steady-calls" not in f.reasons:
-            f.add("steady-calls", f"called every {beat[0]:.0f} seconds or so ({beat[1]:.0%} of the gaps), {len(ts)} times", "http" if "http" in key else "conn", min(ts))
+        rule = "steady-calls" if is_ip(f.target) else "steady-calls-named"
+        if beat and rule not in f.reasons:
+            f.add(rule, f"called every {beat[0]:.0f} seconds or so ({beat[1]:.0%} of the gaps), {len(ts)} times", "http" if "http" in key else "conn", min(ts))
 
     for f in found.values():
         if f.up > 5_000_000 and f.up > 2 * f.down and not known(f.target) and not f.ports & {53, 123}:
             f.add("big-upload", f"sent {size(f.up)} out and got {size(f.down)} back", "conn", f.first)
 
+    signatures: dict[tuple[int, str], Counter] = defaultdict(Counter)
     for a in logs["alerts"]:
         sig = a["alert"]["signature"]
         t = (a["src_ip"], a.get("src_port"), a["dest_ip"], a.get("dest_port"))
@@ -281,17 +291,36 @@ def analyse(logs: Logs) -> Result:
         if not f:
             continue
         sev = a["alert"]["severity"]
+        rule = ""
         if re.match(r"(ET|ETPRO) (MALWARE|TROJAN|EXPLOIT_KIT|CNC|PHISHING|CURRENT_EVENTS|WEB_CLIENT|ATTACK_RESPONSE)", sig) and sev == 1:
-            f.add("alert-malware", f"Suricata: {sig}", "alerts", a["ts"])
+            rule = "alert-malware"
         elif "REMOTE_ACCESS" in sig:
-            f.add("alert-remote", f"Suricata: {sig}", "alerts", a["ts"])
+            rule = "alert-remote"
         elif re.search(r" (HUNTING|ATTACK_RESPONSE|MALWARE|DYN_DNS) ", sig) and not known(f.target):
-            f.add("alert-hunting", f"Suricata: {sig}", "alerts", a["ts"])
+            rule = "alert-hunting"
 
+        if rule:
+            f.add(rule, "", "alerts", a["ts"])
+            signatures[(id(f), rule)][sig] += 1
+            f.reasons[rule].text = "Suricata: " + "; ".join(f"{s} ({n}x)" if n > 1 else s for s, n in signatures[(id(f), rule)].most_common())
+
+    came_before(found)
     findings = sorted((f for f in found.values() if f.score >= MEDIUM), key=lambda f: min(r.ts for r in f.reasons.values()))
     start = min((c["ts"] for c in logs["conn"]), default=0)
     end = max((c["ts"] + (c.get("duration") or 0) for c in logs["conn"]), default=0)
     return Result(hosts, findings, len(found) - len(findings), leads(found, findings), spread(logs, hosts), start, end)
+
+
+def came_before(found: dict) -> None:
+    """A large download from an unknown site, shortly before the first strong sign on the same computer."""
+    for client in {c for c, _ in found}:
+        own = [f for (c, _), f in found.items() if c == client]
+        strong = [r.ts for f in own if f.confidence == "high" for r in f.reasons.values()]
+        if not strong:
+            continue
+        for f in own:
+            if f.confidence != "high" and not known(f.target) and f.down >= DELIVERY_SIZE and 0 <= min(strong) - f.first <= DELIVERY_WINDOW:
+                f.add("came-before", f"sent {size(f.down)} to this computer, starting {min(strong) - f.first:.0f} seconds before the first strong sign", "conn", f.first)
 
 
 def leads(found: dict, findings: list[Finding]) -> dict[str, list[dict]]:
@@ -302,7 +331,7 @@ def leads(found: dict, findings: list[Finding]) -> dict[str, list[dict]]:
     out = {}
     for client in {f.client for f in findings if f.confidence == "high"}:
         t0 = min(min(r.ts for r in f.reasons.values()) for f in findings if f.client == client and f.confidence == "high")
-        rows = [f for (c, _), f in found.items() if c == client and t0 - 300 <= f.first < t0 and not known(f.target) and not is_ip(f.target)
+        rows = [f for (c, _), f in found.items() if c == client and t0 - DELIVERY_WINDOW <= f.first < t0 and not known(f.target) and not is_ip(f.target)
                 and f.connections and f not in findings]
         out[client] = [{"name": f.target, "addresses": sorted(f.addresses), "seconds_before": round(t0 - f.first), "down": f.down}
                        for f in sorted(rows, key=lambda f: -f.down)]

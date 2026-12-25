@@ -19,11 +19,73 @@
     "user": "Kerberos"
    },
    "first_sign": "2024-11-26 04:50:45",
-   "sent_to_suspicious_servers": 14226,
-   "data_taken": "No large upload seen. 14 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "sent_to_suspicious_servers": 56391,
+   "data_taken": "No large upload seen. 56 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
+  {
+   "client": "10.11.26.183",
+   "server": "classicgrand.com",
+   "addresses": [
+    "213.246.109.5"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-11-26 04:50:11",
+   "last": "2024-11-26 04:50:32",
+   "connections": 2,
+   "sent": 23312,
+   "received": 3302697,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 3.3 MB to this computer, starting 34 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-11-26 04:50:11",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
+  {
+   "client": "10.11.26.183",
+   "server": "modandcrackedapk.com",
+   "addresses": [
+    "193.42.38.139"
+   ],
+   "ports": [
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-11-26 04:50:14",
+   "last": "2024-11-26 04:50:45",
+   "connections": 8,
+   "sent": 18853,
+   "received": 10359205,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 10.4 MB to this computer, starting 31 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-11-26 04:50:14",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
   {
    "client": "10.11.26.183",
    "server": "194.180.191.64",
@@ -34,7 +96,7 @@
     443
    ],
    "confidence": "high",
-   "points": 12,
+   "points": 11,
    "first": "2024-11-26 04:50:45",
    "last": "2024-11-26 05:43:29",
    "connections": 2,
@@ -76,8 +138,19 @@
      "next": "Check what service should use this port."
     },
     {
-     "rule": "web-to-address",
+     "rule": "alert-remote",
      "points": 2,
+     "what": "Suricata: ET REMOTE_ACCESS NetSupport Remote Admin Checkin (58x); ET REMOTE_ACCESS NetSupport Remote Admin Response (4x)",
+     "times": 62,
+     "log": "alerts",
+     "at": "2024-11-26 04:50:46",
+     "technique": "T1219",
+     "innocent": "The IT team may use this remote-control tool.",
+     "next": "Ask IT if the tool is approved and who was connected."
+    },
+    {
+     "rule": "web-to-address",
+     "points": 1,
      "what": "web requests to a bare address instead of a name",
      "times": 58,
      "log": "http",
@@ -85,17 +158,6 @@
      "technique": "T1071.001",
      "innocent": "Printers, cameras and test servers are often used by address.",
      "next": "Check who owns the address."
-    },
-    {
-     "rule": "alert-remote",
-     "points": 2,
-     "what": "Suricata: ET REMOTE_ACCESS NetSupport Remote Admin Checkin",
-     "times": 62,
-     "log": "alerts",
-     "at": "2024-11-26 04:50:46",
-     "technique": "T1219",
-     "innocent": "The IT team may use this remote-control tool.",
-     "next": "Ask IT if the tool is approved and who was connected."
     }
    ]
   },
@@ -156,22 +218,6 @@
  "how_it_may_have_started": {
   "10.11.26.183": [
    {
-    "name": "modandcrackedapk.com",
-    "addresses": [
-     "193.42.38.139"
-    ],
-    "seconds_before": 31,
-    "down": 10359205
-   },
-   {
-    "name": "classicgrand.com",
-    "addresses": [
-     "213.246.109.5"
-    ],
-    "seconds_before": 34,
-    "down": 3302697
-   },
-   {
     "name": "js.createsend1.com",
     "addresses": [
      "18.160.156.61"
@@ -199,5 +245,5 @@
   ]
  },
  "spread": [],
- "looked_at_and_not_reported": 50
+ "looked_at_and_not_reported": 48
 }

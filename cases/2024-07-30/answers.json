@@ -1,0 +1,37 @@
+{
+ "source": "https://www.malware-traffic-analysis.net/2024/07/30/page2.html",
+ "author": "Brad Duncan, malware-traffic-analysis.net",
+ "infected": [
+  {
+   "ip": "172.16.1.66",
+   "mac": "00:1e:64:ec:f3:08",
+   "name": "DESKTOP-SKBR25F",
+   "user": "ccollier"
+  }
+ ],
+ "indicators": [
+  {
+   "what": "control server",
+   "value": "141.98.10.79"
+  },
+  {
+   "what": "download site",
+   "value": "github.com"
+  },
+  {
+   "what": "download site",
+   "value": "objects.githubusercontent.com"
+  },
+  {
+   "what": "download site",
+   "value": "repo1.maven.org"
+  },
+  {
+   "what": "address check",
+   "value": "ip-api.com"
+  }
+ ],
+ "corrections": [
+  "The answer sheet says 141.98.10.69. The recording has no traffic to that address, only to 141.98.10.79 on the same port (12132), so .79 is scored."
+ ]
+}

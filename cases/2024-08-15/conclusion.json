@@ -18,12 +18,94 @@
     "name": "DHCP, Kerberos, LDAP",
     "user": "Kerberos"
    },
-   "first_sign": "2024-08-15 00:11:59",
-   "sent_to_suspicious_servers": 443806,
-   "data_taken": "No large upload seen. 444 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
+   "first_sign": "2024-08-15 00:10:58",
+   "sent_to_suspicious_servers": 445065,
+   "data_taken": "No large upload seen. 445 KB went to the suspicious servers. That is enough for stolen passwords or small files, so theft is not ruled out."
   }
  ],
  "findings": [
+  {
+   "client": "10.8.15.133",
+   "server": "quote.checkfedexexp.com",
+   "addresses": [
+    "104.21.55.70"
+   ],
+   "ports": [
+    80
+   ],
+   "confidence": "high",
+   "points": 5,
+   "first": "2024-08-15 00:10:58",
+   "last": "2024-08-15 00:41:49",
+   "connections": 1,
+   "sent": 609,
+   "received": 2769441,
+   "files": [
+    {
+     "sha256": "798563fcf7600f7ef1a35996291a9dfb5f9902733404dd499e2e736ea1dc6fc5",
+     "type": "application/zip",
+     "bytes": 2767804,
+     "path": "/managements?16553a25e45250a41fd5&endeds=MIGpq&JStx=59bf050d37df88a9-ade43358-ea"
+    }
+   ],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 2.8 MB to this computer, starting 61 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-08-15 00:10:58",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    },
+    {
+     "rule": "archive-download",
+     "points": 2,
+     "what": "downloaded an archive (2.8 MB): /managements?16553a25e45250a41fd5&endeds=MIGpq&JStx=59bf050d37df88a9-ade43358-ea",
+     "times": 1,
+     "log": "files",
+     "at": "2024-08-15 00:11:03",
+     "technique": "T1204.002",
+     "innocent": "People download zip files every day.",
+     "next": "Find out which link or email led to it, and check the file hash."
+    }
+   ]
+  },
+  {
+   "client": "10.8.15.133",
+   "server": "business.checkfedexexp.com",
+   "addresses": [
+    "104.21.55.70",
+    "172.67.170.159"
+   ],
+   "ports": [
+    80,
+    443
+   ],
+   "confidence": "medium",
+   "points": 3,
+   "first": "2024-08-15 00:10:58",
+   "last": "2024-08-15 00:11:52",
+   "connections": 2,
+   "sent": 650,
+   "received": 1417204,
+   "files": [],
+   "reasons": [
+    {
+     "rule": "came-before",
+     "points": 3,
+     "what": "sent 1.4 MB to this computer, starting 61 seconds before the first strong sign",
+     "times": 1,
+     "log": "conn",
+     "at": "2024-08-15 00:10:58",
+     "technique": "T1189",
+     "innocent": "The user may simply have downloaded something large around the same time.",
+     "next": "Open the browser history on the disk copy and see what was downloaded."
+    }
+   ]
+  },
   {
    "client": "10.8.15.133",
    "server": "72.5.43.29",
@@ -34,7 +116,7 @@
     80
    ],
    "confidence": "high",
-   "points": 15,
+   "points": 14,
    "first": "2024-08-15 00:11:58",
    "last": "2024-08-15 00:42:26",
    "connections": 308,
@@ -63,24 +145,13 @@
     {
      "rule": "alert-malware",
      "points": 5,
-     "what": "Suricata: ET MALWARE Possible Windows executable sent when remote host claims to send html content",
+     "what": "Suricata: ET MALWARE BadSpace/WarmCookie CnC Activity (GET) M1 (303x); ET MALWARE W32/Badspace.Backdoor CnC Activity (POST) (3x); ET MALWARE Possible Windows executable sent when remote host claims to send html content",
      "times": 307,
      "log": "alerts",
      "at": "2024-08-15 00:12:00",
      "technique": "T1071",
      "innocent": "Rules can match harmless traffic that looks similar.",
      "next": "Read the rule text and compare it with the matching packets."
-    },
-    {
-     "rule": "web-to-address",
-     "points": 2,
-     "what": "web requests to a bare address instead of a name",
-     "times": 308,
-     "log": "http",
-     "at": "2024-08-15 00:11:59",
-     "technique": "T1071.001",
-     "innocent": "Printers, cameras and test servers are often used by address.",
-     "next": "Check who owns the address."
     },
     {
      "rule": "odd-browser-name",
@@ -94,9 +165,20 @@
      "next": "Search for the exact text."
     },
     {
+     "rule": "web-to-address",
+     "points": 1,
+     "what": "web requests to a bare address instead of a name",
+     "times": 308,
+     "log": "http",
+     "at": "2024-08-15 00:11:59",
+     "technique": "T1071.001",
+     "innocent": "Printers, cameras and test servers are often used by address.",
+     "next": "Check who owns the address."
+    },
+    {
      "rule": "alert-hunting",
      "points": 1,
-     "what": "Suricata: ET HUNTING SUSPICIOUS Dotted Quad Host MZ Response",
+     "what": "Suricata: ET HUNTING GENERIC SUSPICIOUS POST to Dotted Quad with Fake Browser 1 (3x); ET HUNTING SUSPICIOUS Dotted Quad Host MZ Response",
      "times": 4,
      "log": "alerts",
      "at": "2024-08-15 00:12:00",
@@ -108,26 +190,8 @@
   }
  ],
  "how_it_may_have_started": {
-  "10.8.15.133": [
-   {
-    "name": "quote.checkfedexexp.com",
-    "addresses": [
-     "104.21.55.70"
-    ],
-    "seconds_before": 61,
-    "down": 2769441
-   },
-   {
-    "name": "business.checkfedexexp.com",
-    "addresses": [
-     "104.21.55.70",
-     "172.67.170.159"
-    ],
-    "seconds_before": 61,
-    "down": 1417204
-   }
-  ]
+  "10.8.15.133": []
  },
  "spread": [],
- "looked_at_and_not_reported": 58
+ "looked_at_and_not_reported": 56
 }
